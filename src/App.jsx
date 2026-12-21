@@ -29,7 +29,6 @@ import {
   Landmark,
   ArrowRight,
   BookOpen,
-  ChevronsRight,
   Activity,
   Percent,
   Briefcase,
@@ -38,19 +37,9 @@ import {
   SlidersHorizontal,
   ShieldAlert,
   Compass,
-  Zap
+  Zap,
+  Sparkles
 } from 'lucide-react';
-import {
-  BarChart,
-  Bar,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  LabelList
-} from 'recharts';
 import emblemImg from './assets/haui-emblem.png';
 
 // ============================================================================
@@ -100,23 +89,22 @@ function Rich({ text, strongClass = 'text-[#FFC93C] font-bold' }) {
 }
 
 // ============================================================================
-// 2. DỮ LIỆU NỘI DUNG (đúng theo file YÊU CẦU PPT.docx)
+// 2. DỮ LIỆU NỘI DUNG (13 slide – đã bỏ slide Nội dung trình bày & cập nhật góp ý)
 // ============================================================================
 const slides = [
   { id: 1, short: 'Trang bìa' },
   { id: 2, short: 'Đề tài & thông tin sinh viên' },
-  { id: 3, short: 'Nội dung trình bày' },
-  { id: 4, short: 'Lý do chọn đề tài' },
-  { id: 5, short: 'Mục tiêu – Phương pháp – Phạm vi – Đối tượng' },
-  { id: 6, short: 'Kết cấu đề tài' },
-  { id: 7, short: 'Thứ nhất: Danh mục tín dụng' },
-  { id: 8, short: 'Thứ hai: Nợ nhóm 5' },
-  { id: 9, short: 'Thứ ba: Tỷ lệ nợ quá hạn & nợ xấu' },
-  { id: 10, short: 'Thứ tư: Trích lập dự phòng' },
-  { id: 11, short: 'Đánh giá chung thực trạng' },
-  { id: 12, short: 'Nguyên nhân' },
-  { id: 13, short: 'Hạn chế – Giải pháp – Kết quả kỳ vọng' },
-  { id: 14, short: 'Cảm ơn' }
+  { id: 3, short: 'Lý do chọn đề tài' },
+  { id: 4, short: 'Mục tiêu – Phương pháp – Phạm vi – Đối tượng' },
+  { id: 5, short: 'Kết cấu đề tài' },
+  { id: 6, short: 'Thứ nhất: Danh mục tín dụng' },
+  { id: 7, short: 'Thứ hai: Nợ nhóm 5' },
+  { id: 8, short: 'Thứ ba: Tỷ lệ nợ quá hạn & nợ xấu' },
+  { id: 9, short: 'Thứ tư: Trích lập dự phòng' },
+  { id: 10, short: 'Đánh giá chung thực trạng' },
+  { id: 11, short: 'Nguyên nhân' },
+  { id: 12, short: 'Hạn chế – Giải pháp – Kết quả kỳ vọng' },
+  { id: 13, short: 'Cảm ơn' }
 ];
 
 const topic = {
@@ -128,16 +116,6 @@ const topic = {
     { icon: GraduationCap, label: 'Giảng viên hướng dẫn', value: 'TS. Bùi Thị Thu Loan' }
   ]
 };
-
-const agenda = [
-  { title: 'Lý do chọn đề tài', target: 4 },
-  { title: 'Mục tiêu, phương pháp, phạm vi và đối tượng nghiên cứu', target: 5 },
-  { title: 'Kết cấu đề tài', target: 6 },
-  { title: 'Nội dung và kết quả nghiên cứu', target: 7 },
-  { title: 'Đánh giá chung thực trạng', target: 11 },
-  { title: 'Nguyên nhân', target: 12 },
-  { title: 'Mối liên hệ giữa hạn chế, giải pháp đề xuất và kết quả kỳ vọng tại VIB', target: 13 }
-];
 
 const reasons = [
   {
@@ -187,21 +165,12 @@ const portfolioData = [
   { year: '2025', a: 69.81, b: 58.41 }
 ];
 
-// Bảng chất lượng nợ (triệu đồng)
-const debtTable = {
-  n3: [2479317, 2305497, 2149202],
-  n4: [3697136, 2670580, 2824185],
-  n5: [2198138, 6397437, 6361298]
-};
-const debtGroupData = ['2023', '2024', '2025'].map((year, i) => ({
-  year,
-  n3: Math.round(debtTable.n3[i] / 1000),
-  n4: Math.round(debtTable.n4[i] / 1000),
-  n5: Math.round(debtTable.n5[i] / 1000),
-  raw3: debtTable.n3[i],
-  raw4: debtTable.n4[i],
-  raw5: debtTable.n5[i]
-}));
+// Thứ hai – bảng chất lượng nợ xấu Nhóm 3, 4, 5 (Đơn vị: Triệu đồng)
+const debtGroupData = [
+  { year: '2023', n3: 2479317, n4: 3697136, n5: 2198138 },
+  { year: '2024', n3: 2305497, n4: 2670580, n5: 6397437 },
+  { year: '2025', n3: 2149202, n4: 2824185, n5: 6361298 }
+];
 
 // Thứ ba – tỷ lệ (%)
 const ratioData = [
@@ -306,7 +275,7 @@ const linkage = [
 ];
 
 // ============================================================================
-// 3. KỊCH BẢN MORPH CỦA VÒNG BIỂU TƯỢNG HaUI (luôn mounted – GIỮ NGUYÊN BACKGROUND)
+// 3. KỊCH BẢN MORPH CỦA VÒNG BIỂU TƯỢNG HaUI (13 slide – giữ nguyên background)
 // ============================================================================
 const corner = (rot, extra = {}) => ({
   x: 600,
@@ -320,19 +289,18 @@ const corner = (rot, extra = {}) => ({
 
 const ringPresets = {
   1: { x: 590, y: -20, scale: 1.0, rotate: 0, opacity: 1, disc: 0.16 },
-  2: { x: 560, y: 10, scale: 1.08, rotate: 40, opacity: 1, disc: 0.16 },
-  3: { x: -390, y: 20, scale: 0.92, rotate: 100, opacity: 1, disc: 0.62 },
-  4: corner(160),
-  5: corner(200, { x: 640, y: -330, scale: 0.55 }),
-  6: { x: -400, y: 40, scale: 0.86, rotate: 260, opacity: 1, disc: 0.62 },
-  7: corner(320),
-  8: corner(365),
-  9: corner(410),
-  10: corner(455),
-  11: corner(500),
-  12: corner(545),
-  13: corner(590, { x: 640, y: -330, scale: 0.55 }),
-  14: { x: 590, y: -20, scale: 1.0, rotate: 720, opacity: 1, disc: 0.16 }
+  2: { x: 560, y: 10, scale: 1.08, rotate: 45, opacity: 1, disc: 0.16 },
+  3: corner(120),
+  4: corner(180, { x: 640, y: -330, scale: 0.55 }),
+  5: { x: -400, y: 40, scale: 0.86, rotate: 250, opacity: 1, disc: 0.62 },
+  6: corner(315),
+  7: corner(360),
+  8: corner(405),
+  9: corner(450),
+  10: corner(495),
+  11: corner(540),
+  12: corner(585, { x: 640, y: -330, scale: 0.55 }),
+  13: { x: 590, y: -20, scale: 1.0, rotate: 720, opacity: 1, disc: 0.16 }
 };
 
 // ---------- Hình học cho vòng HaUI ----------
@@ -380,7 +348,6 @@ function HauiRing({ preset }) {
       className="absolute"
       style={{ left: 640, top: 360, width: 0, height: 0 }}
     >
-      {/* Đĩa tâm (đậm dần khi cần đặt chữ vào giữa) */}
       <motion.div
         initial={false}
         animate={{ backgroundColor: `rgba(8, 30, 84, ${preset.disc})` }}
@@ -395,7 +362,6 @@ function HauiRing({ preset }) {
         }}
       />
 
-      {/* Quỹ đạo mảnh quay liên tục */}
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
@@ -409,7 +375,6 @@ function HauiRing({ preset }) {
         </svg>
       </motion.div>
 
-      {/* Vòng phân đoạn kiểu biểu tượng HaUI (ngôi sao + nguyên tử) */}
       <motion.div
         initial={false}
         animate={{ rotate: preset.rotate }}
@@ -454,12 +419,10 @@ function BrandStage({ slide, animateBg = true }) {
   const preset = ringPresets[slide] || ringPresets[1];
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-      {/* Nền xanh sáng theo template */}
       <div
         className="absolute inset-0"
         style={{ background: 'linear-gradient(135deg, #2A5CC0 0%, #1E4DAA 45%, #173F92 100%)' }}
       />
-      {/* Ảnh toà nhà mờ (ken burns) */}
       <motion.img
         src={BACKDROP}
         alt=""
@@ -471,7 +434,6 @@ function BrandStage({ slide, animateBg = true }) {
         className="absolute inset-0 w-full h-full object-cover"
         style={{ opacity: 0.2, mixBlendMode: 'luminosity', filter: 'grayscale(1) contrast(1.1)' }}
       />
-      {/* Phủ màu xanh + ánh sáng góc trái trên */}
       <div
         className="absolute inset-0"
         style={{
@@ -479,7 +441,6 @@ function BrandStage({ slide, animateBg = true }) {
             'radial-gradient(1100px 640px at 15% 0%, rgba(80,140,255,0.28) 0%, rgba(30,77,170,0) 60%), linear-gradient(180deg, rgba(23,63,146,0) 55%, rgba(14,44,110,0.55) 100%)'
         }}
       />
-      {/* Lưới chấm tinh tế */}
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{
@@ -493,7 +454,7 @@ function BrandStage({ slide, animateBg = true }) {
 }
 
 // ============================================================================
-// 5. THÀNH PHẦN HÌNH HỌC & KHUNG ĐA GIÁC HIỆN ĐẠI (thay thế các ô chữ nhật đơn điệu)
+// 5. THÀNH PHẦN HÌNH HỌC, BIỂU ĐỒ SVG HIỆN SỐ VĨNH VIỄN & PHÁO GIẤY
 // ============================================================================
 function HauiLogo() {
   return (
@@ -514,7 +475,7 @@ function InstitutionHeader() {
   return (
     <motion.div
       {...fadeUp(0.1, -14)}
-      className="absolute top-[34px] left-0 right-0 text-center font-head text-white text-[27px] leading-[1.42] tracking-wide"
+      className="absolute top-[32px] left-0 right-0 text-center font-head text-white text-[28px] font-medium leading-[1.4] tracking-wide"
     >
       <div>BỘ CÔNG THƯƠNG</div>
       <div>ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI</div>
@@ -525,7 +486,7 @@ function InstitutionHeader() {
 function SlideTitle({ children }) {
   const isLong = typeof children === 'string' && children.length > 52;
   return (
-    <div className="absolute left-10 top-[84px] right-[130px] flex items-stretch gap-4">
+    <div className="absolute left-10 top-[82px] right-[125px] flex items-stretch gap-4">
       <motion.div
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
@@ -536,7 +497,7 @@ function SlideTitle({ children }) {
       <motion.h2
         {...fadeX(0.12)}
         className={`font-head ${
-          isLong ? 'text-[28px]' : 'text-[32px]'
+          isLong ? 'text-[29px]' : 'text-[34px]'
         } leading-[1.2] font-bold text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]`}
       >
         {children}
@@ -549,14 +510,13 @@ function Content({ children, className = '' }) {
   return (
     <div
       className={className}
-      style={{ position: 'absolute', left: 40, right: 40, top: 146, bottom: 46 }}
+      style={{ position: 'absolute', left: 36, right: 36, top: 144, bottom: 44 }}
     >
       {children}
     </div>
   );
 }
 
-// Huy hiệu lục giác Vector sắc nét
 function HexCrest({ size = 46, fill = GOLD, stroke = 'rgba(255,255,255,0.5)', children, className = '' }) {
   return (
     <div
@@ -577,11 +537,10 @@ function HexCrest({ size = 46, fill = GOLD, stroke = 'rgba(255,255,255,0.5)', ch
   );
 }
 
-// Khung đa giác vát góc (Chamfer / Chevron) với viền phát sáng 1.5px và nền kính navy đậm tương phản cao
 function PolyPanel({
   clip = 'polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px))',
   accent = GOLD,
-  fill = 'linear-gradient(135deg, rgba(6, 20, 58, 0.86) 0%, rgba(15, 44, 110, 0.68) 100%)',
+  fill = 'linear-gradient(135deg, rgba(6, 20, 58, 0.88) 0%, rgba(15, 44, 110, 0.72) 100%)',
   glowPos = '0% 0%',
   className = '',
   innerClass = '',
@@ -595,7 +554,7 @@ function PolyPanel({
       className={`relative p-[1.5px] backdrop-blur-md min-w-0 ${className}`}
       style={{
         clipPath: clip,
-        background: `linear-gradient(135deg, ${accent}CC 0%, rgba(255,255,255,0.22) 50%, ${accent}55 100%)`,
+        background: `linear-gradient(135deg, ${accent}CC 0%, rgba(255,255,255,0.24) 50%, ${accent}55 100%)`,
         ...style
       }}
     >
@@ -615,27 +574,30 @@ function PolyPanel({
   );
 }
 
-function FindingAside({ num, label, text }) {
+function FindingAside({ num, label, text, compact = false }) {
   return (
-    <div className="w-[304px] shrink-0 flex flex-col justify-center">
+    <div className="w-[310px] shrink-0 flex flex-col justify-center">
       <PolyPanel
         {...fadeUp(0.14, 22)}
         clip="polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 20px 100%, 0 calc(100% - 20px))"
         accent={GOLD}
         innerClass="px-6 py-7 flex flex-col justify-center"
       >
-        {/* Góc trang trí kỹ thuật */}
         <span className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#FFC93C]/70" />
         <span className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#FFC93C]/70" />
 
         <div
-          className="font-head text-[104px] leading-none font-black select-none"
-          style={{ WebkitTextStroke: `2px ${GOLD}`, color: 'rgba(255,201,60,0.08)' }}
+          className="font-head text-[98px] leading-none font-black select-none"
+          style={{
+            WebkitTextStroke: `2.5px ${GOLD}`,
+            paintOrder: 'stroke fill',
+            color: '#091E52'
+          }}
         >
           {num}
         </div>
         <div
-          className="mt-2 inline-flex self-start items-center gap-2 px-4 py-1 text-[13px] font-extrabold tracking-[0.18em] uppercase"
+          className="mt-2.5 inline-flex self-start items-center gap-2 pl-4 pr-5 py-1.5 text-[15px] font-extrabold tracking-[0.16em] uppercase"
           style={{
             background: GOLD,
             color: NAVY_TEXT,
@@ -644,7 +606,13 @@ function FindingAside({ num, label, text }) {
         >
           {label}
         </div>
-        <p className="font-head mt-4 text-[25px] leading-[1.32] font-bold text-white">{text}</p>
+        <p
+          className={`font-head mt-4 ${
+            compact ? 'text-[24px] leading-[1.35]' : 'text-[26.5px] leading-[1.32]'
+          } font-bold text-white`}
+        >
+          {text}
+        </p>
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
@@ -676,48 +644,515 @@ function WhiteCard({ children, className = '', delay = 0.2 }) {
 
 function LegendChip({ color, label, line = false }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[14px] font-semibold text-slate-700">
+    <span className="inline-flex items-center gap-2.5 text-[16.5px] font-bold text-slate-800">
       {line ? (
-        <span className="w-6 h-[4px] rounded-full" style={{ background: color }} />
+        <span className="w-7 h-[4.5px] rounded-full" style={{ background: color }} />
       ) : (
-        <span className="w-3.5 h-3.5 rounded-[3px]" style={{ background: color }} />
+        <span className="w-4 h-4 rounded-[4px]" style={{ background: color }} />
       )}
       {label}
     </span>
   );
 }
 
-function ChartTip({ active, payload, label, render }) {
-  if (!active || !payload || !payload.length) return null;
+// ---------- Biểu đồ Cột Nhóm SVG (số liệu luôn hiển thị vĩnh viễn, không bao giờ mất) ----------
+function PermanentGroupedBarChart({
+  data,
+  series,
+  yMax,
+  yTicks,
+  yFormat = (v) => String(v),
+  leftPad = 60,
+  barWidth = 68,
+  barGap = 14,
+  labelFontSize = 18,
+  print = false
+}) {
+  const [hoverIdx, setHoverIdx] = useState(null);
+  const W = 816;
+  const H = 438;
+  const top = 42;
+  const bottom = 392;
+  const right = W - 18;
+  const plotW = right - leftPad;
+  const plotH = bottom - top;
+  const groupW = plotW / data.length;
+  const totalBarsW = series.length * barWidth + (series.length - 1) * barGap;
+
+  const yPos = (v) => bottom - (v / yMax) * plotH;
+
   return (
-    <div className="rounded-xl bg-[#0E2A63] text-white px-4 py-3 shadow-2xl border border-white/15 min-w-[220px]">
-      <div className="text-[12px] font-bold tracking-[0.16em] text-[#FFC93C] mb-1.5">NĂM {label}</div>
-      {payload.map((p) => (
-        <div key={p.dataKey} className="flex items-center justify-between gap-4 text-[13px] py-0.5">
-          <span className="flex items-center gap-2 text-white/85">
-            <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.color || p.stroke }} />
-            {p.name}
-          </span>
-          <span className="font-bold">{render(p)}</span>
+    <div className="relative w-full flex-1 flex items-center justify-center">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full overflow-visible select-none">
+        <defs>
+          {series.map((s) => (
+            <linearGradient key={s.key} id={`bar-grad-${s.key}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={s.topColor || s.color} />
+              <stop offset="100%" stopColor={s.color} />
+            </linearGradient>
+          ))}
+        </defs>
+
+        {/* Đường lưới ngang & nhãn trục Y */}
+        {yTicks.map((t) => {
+          const y = yPos(t);
+          return (
+            <g key={t}>
+              <line
+                x1={leftPad}
+                y1={y}
+                x2={right}
+                y2={y}
+                stroke={t === 0 ? '#94A3B8' : '#E2E8F0'}
+                strokeWidth={t === 0 ? 1.6 : 1.2}
+                strokeDasharray={t === 0 ? undefined : '5 5'}
+              />
+              <text
+                x={leftPad - 10}
+                y={y + 5}
+                textAnchor="end"
+                fill="#475569"
+                fontSize="15"
+                fontWeight="700"
+              >
+                {yFormat(t)}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Các nhóm cột theo từng năm */}
+        {data.map((row, gi) => {
+          const gx = leftPad + groupW * gi;
+          const gCenter = gx + groupW / 2;
+          const startX = gCenter - totalBarsW / 2;
+          const isHovered = hoverIdx === gi;
+
+          return (
+            <g
+              key={row.year}
+              onMouseEnter={() => setHoverIdx(gi)}
+              onMouseLeave={() => setHoverIdx(null)}
+              className="cursor-pointer"
+            >
+              {/* Vùng highlight khi rê chuột */}
+              <rect
+                x={gx + 8}
+                y={top - 10}
+                width={groupW - 16}
+                height={plotH + 10}
+                rx="10"
+                fill={isHovered ? 'rgba(10, 114, 186, 0.06)' : 'transparent'}
+              />
+
+              {/* Nhãn năm trục X */}
+              <text
+                x={gCenter}
+                y={bottom + 30}
+                textAnchor="middle"
+                fill="#0F172A"
+                fontSize="18.5"
+                fontWeight="800"
+              >
+                {row.year}
+              </text>
+
+              {/* Lượt 1: Vẽ toàn bộ các cột trước */}
+              {series.map((s, si) => {
+                const val = row[s.key];
+                const bx = startX + si * (barWidth + barGap);
+                const by = yPos(val);
+                const bh = Math.max(2, bottom - by);
+
+                return (
+                  <motion.rect
+                    key={`bar-${s.key}`}
+                    x={bx}
+                    y={by}
+                    width={barWidth}
+                    height={bh}
+                    rx="7"
+                    fill={`url(#bar-grad-${s.key})`}
+                    initial={print ? false : { scaleY: 0 }}
+                    animate={{ scaleY: 1 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.18 + gi * 0.1 + si * 0.12,
+                      ease: EASE
+                    }}
+                    style={{ transformOrigin: `${bx + barWidth / 2}px ${bottom}px` }}
+                  />
+                );
+              })}
+
+              {/* Lượt 2: Vẽ toàn bộ nhãn số liệu lên lớp trên cùng (LUÔN HIỂN THỊ VĨNH VIỄN, không bị cột kế bên che) */}
+              {series.map((s, si) => {
+                const val = row[s.key];
+                const bx = startX + si * (barWidth + barGap);
+                const by = yPos(val);
+                const labelText = s.format(val);
+
+                return (
+                  <text
+                    key={`lbl-${s.key}`}
+                    x={bx + barWidth / 2}
+                    y={by - 11}
+                    textAnchor="middle"
+                    fill={s.labelColor || '#0F172A'}
+                    stroke="#FFFFFF"
+                    strokeWidth="5"
+                    strokeLinejoin="round"
+                    style={{ paintOrder: 'stroke fill', fontVariantNumeric: 'tabular-nums' }}
+                    fontSize={labelFontSize}
+                    fontWeight="800"
+                  >
+                    {labelText}
+                  </text>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Tooltip chi tiết khi trỏ chuột */}
+      {hoverIdx !== null && (
+        <div
+          className="pointer-events-none absolute top-2 right-3 rounded-xl bg-[#0E2A63]/95 text-white px-4 py-3 shadow-xl border border-white/20 min-w-[235px]"
+        >
+          <div className="text-[13px] font-extrabold tracking-[0.14em] text-[#FFC93C] mb-1.5">
+            NĂM {data[hoverIdx].year}
+          </div>
+          {series.map((s) => (
+            <div key={s.key} className="flex items-center justify-between gap-4 text-[14px] py-0.5">
+              <span className="flex items-center gap-2 text-white/90">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: s.color }} />
+                {s.name}
+              </span>
+              <span className="font-extrabold">{s.tooltipFormat ? s.tooltipFormat(data[hoverIdx][s.key]) : s.format(data[hoverIdx][s.key])}</span>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
     </div>
   );
 }
 
-const axisTick = { fill: '#334155', fontSize: 15, fontWeight: 600 };
-const yTick = { fill: '#64748B', fontSize: 13 };
+// ---------- Biểu đồ Đường SVG (số liệu luôn hiển thị vĩnh viễn trên từng điểm) ----------
+function PermanentLineChart({ data, series, yMax = 10, yTicks = [0, 2, 4, 6, 8, 10], print = false }) {
+  const [hoverIdx, setHoverIdx] = useState(null);
+  const W = 816;
+  const H = 438;
+  const leftPad = 56;
+  const right = W - 28;
+  const top = 44;
+  const bottom = 392;
+  const plotH = bottom - top;
+
+  const xPositions = [175, 426, 677];
+  const yPos = (v) => bottom - (v / yMax) * plotH;
+
+  return (
+    <div className="relative w-full flex-1 flex items-center justify-center">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-full overflow-visible select-none">
+        {/* Đường lưới ngang & trục Y */}
+        {yTicks.map((t) => {
+          const y = yPos(t);
+          return (
+            <g key={t}>
+              <line
+                x1={leftPad}
+                y1={y}
+                x2={right}
+                y2={y}
+                stroke={t === 0 ? '#94A3B8' : '#E2E8F0'}
+                strokeWidth={t === 0 ? 1.6 : 1.2}
+                strokeDasharray={t === 0 ? undefined : '5 5'}
+              />
+              <text
+                x={leftPad - 12}
+                y={y + 5}
+                textAnchor="end"
+                fill="#475569"
+                fontSize="15.5"
+                fontWeight="700"
+              >
+                {t}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Cột tương tác năm & nhãn năm trục X */}
+        {data.map((row, gi) => {
+          const cx = xPositions[gi];
+          return (
+            <g
+              key={row.year}
+              onMouseEnter={() => setHoverIdx(gi)}
+              onMouseLeave={() => setHoverIdx(null)}
+              className="cursor-pointer"
+            >
+              {hoverIdx === gi && (
+                <line
+                  x1={cx}
+                  y1={top}
+                  x2={cx}
+                  y2={bottom}
+                  stroke="#94A3B8"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
+                />
+              )}
+              <rect x={cx - 95} y={top} width={190} height={plotH + 36} fill="transparent" />
+              <text
+                x={cx}
+                y={bottom + 30}
+                textAnchor="middle"
+                fill="#0F172A"
+                fontSize="18.5"
+                fontWeight="800"
+              >
+                {row.year}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Các đường biểu diễn */}
+        {series.map((s, si) => {
+          const pts = data.map((d, i) => [xPositions[i], yPos(d[s.key])]);
+          const pathD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'} ${x} ${y}`).join(' ');
+
+          return (
+            <g key={s.key} className="pointer-events-none">
+              <motion.path
+                d={pathD}
+                fill="none"
+                stroke={s.color}
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={print ? false : { pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 1.1, delay: 0.2 + si * 0.25, ease: EASE }}
+              />
+
+              {/* Điểm tròn & Nhãn số liệu LUÔN HIỂN THỊ VĨNH VIỄN */}
+              {pts.map(([x, y], pi) => {
+                const labelText = vnPct(data[pi][s.key]);
+                return (
+                  <g key={pi}>
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={hoverIdx === pi ? 9.5 : 8}
+                      fill="#FFFFFF"
+                      stroke={s.color}
+                      strokeWidth="4"
+                    />
+                    <g transform={`translate(${x}, ${y - 18})`}>
+                      <rect
+                        x={-40}
+                        y={-21}
+                        width={80}
+                        height={27}
+                        rx="6"
+                        fill="rgba(255,255,255,0.95)"
+                        stroke={s.color}
+                        strokeOpacity="0.28"
+                        strokeWidth="1.2"
+                      />
+                      <text
+                        x={0}
+                        y={-1}
+                        textAnchor="middle"
+                        fill={s.labelColor || s.color}
+                        fontSize="18.5"
+                        fontWeight="800"
+                      >
+                        {labelText}
+                      </text>
+                    </g>
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+      </svg>
+
+      {hoverIdx !== null && (
+        <div className="pointer-events-none absolute top-2 right-3 rounded-xl bg-[#0E2A63]/95 text-white px-4 py-3 shadow-xl border border-white/20 min-w-[210px]">
+          <div className="text-[13px] font-extrabold tracking-[0.14em] text-[#FFC93C] mb-1.5">
+            NĂM {data[hoverIdx].year}
+          </div>
+          {series.map((s) => (
+            <div key={s.key} className="flex items-center justify-between gap-4 text-[14.5px] py-0.5">
+              <span className="flex items-center gap-2 text-white/90">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: s.color }} />
+                {s.name}
+              </span>
+              <span className="font-extrabold">{vnPct(data[hoverIdx][s.key])}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------- Pháo Giấy Chúc Mừng 60FPS (Confetti Cannon cho Slide Cảm Ơn) ----------
+const CONFETTI_COLORS = [
+  '#FFC93C',
+  '#FFE066',
+  '#FF6B8B',
+  '#38BDF8',
+  '#4ADE80',
+  '#FB923C',
+  '#C084FC',
+  '#FFFFFF'
+];
+
+function ConfettiCelebration({ burstTrigger }) {
+  const canvasRef = useRef(null);
+  const particlesRef = useRef([]);
+
+  const spawnCannonBurst = useCallback((leftX, rightX, countPerSide = 75) => {
+    const list = particlesRef.current;
+    const makePiece = (originX, originY, minDeg, maxDeg) => {
+      const rad = ((minDeg + Math.random() * (maxDeg - minDeg)) * Math.PI) / 180;
+      const speed = 11 + Math.random() * 14;
+      const shapeRoll = Math.random();
+      return {
+        x: originX,
+        y: originY,
+        vx: Math.cos(rad) * speed,
+        vy: Math.sin(rad) * speed,
+        w: shapeRoll > 0.7 ? 16 : 9 + Math.random() * 6,
+        h: shapeRoll > 0.7 ? 5.5 : 7 + Math.random() * 5,
+        isCircle: shapeRoll < 0.16,
+        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.22,
+        tilt: Math.random() * Math.PI * 2,
+        tiltSpeed: 0.08 + Math.random() * 0.14,
+        gravity: 0.26 + Math.random() * 0.08,
+        drag: 0.982,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.05 + Math.random() * 0.06,
+        opacity: 1
+      };
+    };
+
+    for (let i = 0; i < countPerSide; i++) {
+      list.push(makePiece(leftX, 700, -78, -36));
+      list.push(makePiece(rightX, 700, -144, -102));
+    }
+  }, []);
+
+  // Bắn pháo giấy 2 đợt khi vào slide hoặc khi bấm bắn thêm
+  useEffect(() => {
+    spawnCannonBurst(45, 1235, 80);
+    const t2 = setTimeout(() => spawnCannonBurst(230, 1050, 55), 700);
+    return () => clearTimeout(t2);
+  }, [burstTrigger, spawnCannonBurst]);
+
+  // Vòng lặp vật lý 60fps + mưa hoa giấy nhẹ nhàng duy trì không khí lễ bảo vệ
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let rafId = null;
+    let frame = 0;
+
+    const loop = () => {
+      frame += 1;
+      ctx.clearRect(0, 0, 1280, 720);
+
+      // Mưa pháo giấy lấp lánh nhẹ từ phía trên
+      if (frame % 14 === 0 && particlesRef.current.length < 220) {
+        particlesRef.current.push({
+          x: 80 + Math.random() * 1120,
+          y: -16,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: 1.6 + Math.random() * 1.8,
+          w: 11 + Math.random() * 6,
+          h: 6 + Math.random() * 4,
+          isCircle: Math.random() < 0.18,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.1,
+          tilt: Math.random() * Math.PI * 2,
+          tiltSpeed: 0.06 + Math.random() * 0.08,
+          gravity: 0.02,
+          drag: 0.996,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.04 + Math.random() * 0.04,
+          opacity: 0.92
+        });
+      }
+
+      const nextList = [];
+      for (const p of particlesRef.current) {
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.wobble += p.wobbleSpeed;
+        p.x += p.vx + Math.sin(p.wobble) * 0.9;
+        p.y += p.vy;
+        p.rot += p.rotSpeed;
+        p.tilt += p.tiltSpeed;
+
+        if (p.y > 650) p.opacity -= 0.025;
+        if (p.y < 745 && p.opacity > 0.02) {
+          nextList.push(p);
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          const scaleY = Math.max(0.18, Math.abs(Math.cos(p.tilt)));
+          ctx.scale(1, scaleY);
+          ctx.fillStyle = p.color;
+          if (p.isCircle) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+          ctx.restore();
+        }
+      }
+      particlesRef.current = nextList;
+      rafId = requestAnimationFrame(loop);
+    };
+
+    rafId = requestAnimationFrame(loop);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={1280}
+      height={720}
+      className="no-print pointer-events-none absolute inset-0 w-full h-full z-30"
+    />
+  );
+}
 
 // ============================================================================
-// 6. CÁC SLIDE (THIẾT KẾ ĐA DẠNG HÌNH KHỐI – NỘI DUNG GIỮ NGUYÊN 100%)
+// 6. CÁC SLIDE (13 SLIDE – CHỮ TO RÕ, SỐ LIỆU HIỆN VĨNH VIỄN, PHÁO GIẤY CUỐI BÀI)
 // ============================================================================
 
-// --- 01. TRANG BÌA ---
+// --- 01. TRANG BÌA (Ngày 23/12/2026) ---
 function Slide01() {
   return (
     <div className="w-full h-full relative text-white">
       <InstitutionHeader />
-      <div className="absolute left-[78px] top-[222px] flex items-stretch gap-6">
+      <div className="absolute left-[78px] top-[220px] flex items-stretch gap-6">
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
@@ -742,7 +1177,7 @@ function Slide01() {
               initial={{ y: '105%' }}
               animate={{ y: 0 }}
               transition={{ duration: 0.9, delay: 0.62, ease: EASE }}
-              className="font-head text-[42px] leading-[1.2] font-normal tracking-[0.01em]"
+              className="font-head text-[43px] leading-[1.2] font-normal tracking-[0.01em]"
             >
               NGÀNH TÀI CHÍNH - NGÂN HÀNG
             </motion.p>
@@ -751,22 +1186,22 @@ function Slide01() {
       </div>
       <motion.p
         {...fadeUp(0.95)}
-        className="absolute right-[92px] top-[436px] font-head italic text-[24px] text-white/95"
+        className="absolute right-[88px] top-[438px] font-head italic text-[26px] font-medium text-white/95"
       >
-        Hà Nội, ngày 22 tháng 05 năm 2026
+        Hà Nội, ngày 23 tháng 12 năm 2026
       </motion.p>
     </div>
   );
 }
 
-// --- 02. ĐỀ TÀI & THÔNG TIN SINH VIÊN (Thẻ hồ sơ vát góc + huy hiệu lục giác) ---
+// --- 02. ĐỀ TÀI & THÔNG TIN SINH VIÊN ---
 function Slide02() {
   return (
     <div className="w-full h-full relative text-white">
-      <div className="absolute left-[78px] top-[110px] w-[900px]">
+      <div className="absolute left-[74px] top-[106px] w-[940px]">
         <motion.div
           {...fadeUp(0.1)}
-          className="inline-flex items-center gap-2.5 pl-4 pr-6 py-1.5 text-[15px] font-extrabold tracking-[0.22em] uppercase shadow-lg"
+          className="inline-flex items-center gap-2.5 pl-4 pr-6 py-1.5 text-[16px] font-extrabold tracking-[0.22em] uppercase shadow-lg"
           style={{
             background: `linear-gradient(90deg, ${GOLD}, ${GOLD_DEEP})`,
             color: NAVY_TEXT,
@@ -786,7 +1221,7 @@ function Slide02() {
           />
           <motion.h1
             {...fadeX(0.3, -30)}
-            className="font-head text-[41px] leading-[1.22] font-bold uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.34)]"
+            className="font-head text-[43px] leading-[1.22] font-bold uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.34)]"
             style={{ color: GOLD }}
           >
             {topic.title}
@@ -794,8 +1229,8 @@ function Slide02() {
         </div>
       </div>
 
-      {/* 4 Thẻ hồ sơ vát chéo 2 đầu sang trọng */}
-      <div className="absolute left-[78px] top-[392px] w-[890px] grid grid-cols-2 gap-4">
+      {/* 4 Thẻ hồ sơ chữ to rõ */}
+      <div className="absolute left-[74px] top-[388px] w-[940px] grid grid-cols-2 gap-4">
         {topic.info.map((it, i) => {
           const Icon = it.icon;
           return (
@@ -806,21 +1241,20 @@ function Slide02() {
               accent={GOLD}
               innerClass="px-5 py-4 flex items-center gap-4"
             >
-              {/* Dải chéo vàng trang trí góc phải */}
               <span
                 className="pointer-events-none absolute right-0 top-0 w-16 h-full opacity-15"
                 style={{
                   background: `linear-gradient(135deg, transparent 45%, ${GOLD} 100%)`
                 }}
               />
-              <HexCrest size={52} fill={GOLD}>
+              <HexCrest size={54} fill={GOLD}>
                 <Icon className="w-6 h-6" style={{ color: NAVY_TEXT }} />
               </HexCrest>
               <div className="min-w-0 flex-1">
-                <div className="text-[13.5px] uppercase tracking-[0.12em] text-amber-200/85 font-semibold">
+                <div className="text-[15.5px] uppercase tracking-[0.1em] text-amber-200 font-bold">
                   {it.label}
                 </div>
-                <div className="font-head text-[22px] font-bold text-white leading-tight mt-1 truncate">
+                <div className="font-head text-[24px] font-extrabold text-white leading-tight mt-1 truncate">
                   {it.value}
                 </div>
               </div>
@@ -832,101 +1266,13 @@ function Slide02() {
   );
 }
 
-// --- 03. NỘI DUNG TRÌNH BÀY (Dải Chevron uốn cong ôm theo quỹ đạo vòng HaUI) ---
-function Slide03({ onJump }) {
-  const arcOffsets = [0, 22, 36, 44, 36, 22, 0];
-  return (
-    <div className="w-full h-full relative text-white">
-      {/* Tâm vòng HaUI tại x=250, y=380 */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.85 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
-        className="absolute flex flex-col items-center justify-center text-center"
-        style={{ left: 250 - 160, top: 380 - 110, width: 320, height: 220 }}
-      >
-        <div className="w-14 h-[2px] mb-3 rounded-full" style={{ background: GOLD }} />
-        <div className="font-head text-[46px] leading-[1.05] font-black" style={{ color: GOLD }}>
-          NỘI DUNG
-        </div>
-        <div className="font-head text-[30px] leading-tight font-bold tracking-[0.12em] mt-1">TRÌNH BÀY</div>
-        <div className="w-14 h-[2px] mt-3 rounded-full" style={{ background: GOLD }} />
-      </motion.div>
-
-      {/* Đường cung quỹ đạo mảnh nối 7 mục */}
-      <svg
-        viewBox="0 0 120 560"
-        className="pointer-events-none absolute left-[535px] top-[96px] w-[120px] h-[560px] opacity-45"
-      >
-        <path
-          d="M 28 32 Q 108 280 28 528"
-          fill="none"
-          stroke={GOLD}
-          strokeWidth="2"
-          strokeDasharray="5 7"
-        />
-      </svg>
-
-      <div className="absolute left-[545px] right-[44px] top-[92px] bottom-[54px] flex flex-col justify-between">
-        {agenda.map((a, i) => (
-          <motion.button
-            key={a.title}
-            {...fadeX(0.2 + i * 0.075, 42)}
-            whileHover={{ x: 10 }}
-            onClick={() => onJump(a.target)}
-            style={{ marginLeft: arcOffsets[i] }}
-            className="group relative flex items-center text-left cursor-pointer"
-          >
-            {/* Huy hiệu số lục giác nằm đè lên cạnh trái của thanh chevron */}
-            <div className="relative z-20 -mr-5">
-              <HexCrest size={54} fill={GOLD}>
-                <span className="font-head text-[19px] font-black" style={{ color: NAVY_TEXT }}>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              </HexCrest>
-            </div>
-
-            <div
-              className="flex-1 p-[1.5px] transition-transform"
-              style={{
-                clipPath:
-                  'polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%)',
-                background:
-                  'linear-gradient(90deg, rgba(255,201,60,0.85) 0%, rgba(255,255,255,0.28) 55%, rgba(255,201,60,0.55) 100%)'
-              }}
-            >
-              <div
-                className="flex items-center gap-3 pl-8 pr-6 py-[12px] transition-colors bg-[#071844]/85 group-hover:bg-[#0D2A6E]/95"
-                style={{
-                  clipPath:
-                    'polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%)'
-                }}
-              >
-                <span className="font-head text-[18.5px] font-semibold leading-snug text-white group-hover:text-[#FFE082] transition-colors flex-1">
-                  {a.title}
-                </span>
-                <ChevronsRight className="w-5 h-5 text-[#FFC93C]/65 group-hover:text-[#FFC93C] group-hover:translate-x-1 transition-all shrink-0" />
-              </div>
-            </div>
-          </motion.button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// --- 04. LÝ DO CHỌN ĐỀ TÀI (Ma trận 4 Cánh Quạt Khóa Tâm La Bàn – Interlocking Pinwheel) ---
-function Slide04() {
-  // 4 góc vát chéo ôm quanh tâm la bàn ở chính giữa sân khấu
+// --- 03. LÝ DO CHỌN ĐỀ TÀI (4 Cánh Quạt Khóa Tâm La Bàn – Chữ to 19.5px rõ nét) ---
+function Slide03() {
   const quadrantClips = [
-    // Top-Left: vát góc dưới-phải ôm tâm + vát nhẹ góc trên-trái
-    'polygon(18px 0, 100% 0, 100% calc(100% - 46px), calc(100% - 46px) 100%, 0 100%, 0 18px)',
-    // Top-Right: vát góc dưới-trái ôm tâm + vát nhẹ góc trên-phải
-    'polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 46px 100%, 0 calc(100% - 46px))',
-    // Bottom-Left: vát góc trên-phải ôm tâm + vát nhẹ góc dưới-trái
-    'polygon(0 0, calc(100% - 46px) 0, 100% 46px, 100% 100%, 18px 100%, 0 calc(100% - 18px))',
-    // Bottom-Right: vát góc trên-trái ôm tâm + vát nhẹ góc dưới-phải
-    'polygon(46px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 46px)'
+    'polygon(18px 0, 100% 0, 100% calc(100% - 44px), calc(100% - 44px) 100%, 0 100%, 0 18px)',
+    'polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 44px 100%, 0 calc(100% - 44px))',
+    'polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 18px 100%, 0 calc(100% - 18px))',
+    'polygon(44px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 44px)'
   ];
   const glowPositions = ['100% 100%', '0% 100%', '100% 0%', '0% 0%'];
 
@@ -935,11 +1281,10 @@ function Slide04() {
       <SlideTitle>Lý do chọn đề tài</SlideTitle>
 
       <Content>
-        {/* 4 đường tia sáng mảnh tỏa ra từ tâm */}
         <div className="pointer-events-none absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-[2px] bg-gradient-to-b from-transparent via-[#FFC93C]/45 to-transparent" />
         <div className="pointer-events-none absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[2px] bg-gradient-to-r from-transparent via-[#FFC93C]/45 to-transparent" />
 
-        <div className="w-full h-full grid grid-cols-2 grid-rows-2 gap-6">
+        <div className="w-full h-full grid grid-cols-2 grid-rows-2 gap-5">
           {reasons.map((r, i) => {
             const Icon = r.icon;
             const isAlert = i === 3;
@@ -956,18 +1301,17 @@ function Slide04() {
                 glowPos={glowPositions[i]}
                 fill={
                   isAlert
-                    ? 'linear-gradient(135deg, rgba(44, 16, 48, 0.86) 0%, rgba(12, 34, 88, 0.78) 100%)'
-                    : 'linear-gradient(135deg, rgba(6, 20, 58, 0.86) 0%, rgba(15, 44, 110, 0.68) 100%)'
+                    ? 'linear-gradient(135deg, rgba(48, 16, 50, 0.9) 0%, rgba(12, 34, 88, 0.82) 100%)'
+                    : 'linear-gradient(135deg, rgba(6, 20, 58, 0.88) 0%, rgba(15, 44, 110, 0.72) 100%)'
                 }
-                innerClass="px-7 py-5 flex flex-col justify-between"
+                innerClass="px-6 py-4 flex flex-col justify-between"
               >
-                {/* Hàng tiêu đề thẻ: tránh góc vát tâm (góc trên-phải thẻ 03 & góc trên-trái thẻ 04) */}
                 <div
-                  className={`flex items-center gap-3.5 ${
+                  className={`flex items-center gap-3 ${
                     isBottom && isRight ? 'pl-6' : isBottom && !isRight ? 'pr-6' : ''
                   }`}
                 >
-                  <HexCrest size={46} fill={accent}>
+                  <HexCrest size={44} fill={accent}>
                     <Icon className="w-5 h-5" style={{ color: NAVY_TEXT }} />
                   </HexCrest>
                   <div
@@ -975,27 +1319,29 @@ function Slide04() {
                     style={{ background: `linear-gradient(90deg, ${accent}99, transparent)` }}
                   />
                   <span
-                    className="font-head text-[34px] leading-none font-black select-none"
-                    style={{ WebkitTextStroke: `1.5px ${accent}`, color: `${accent}1F` }}
+                    className="font-head text-[32px] leading-none font-black select-none"
+                    style={{
+                      WebkitTextStroke: `1.5px ${accent}`,
+                      paintOrder: 'stroke fill',
+                      color: '#091E52'
+                    }}
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
 
-                {/* Nội dung giữ nguyên 100%, căn thẳng hàng, tránh nhẹ góc dưới gần tâm của thẻ 01 & 02 */}
                 <p
-                  className={`text-[17px] leading-[1.56] text-white/95 my-auto pt-1 ${
-                    !isBottom && !isRight ? 'pr-6' : !isBottom && isRight ? 'pl-4' : ''
+                  className={`text-[19px] leading-[1.5] font-medium text-white my-auto pt-1 ${
+                    !isBottom && !isRight ? 'pr-5' : !isBottom && isRight ? 'pl-4' : ''
                   }`}
                 >
-                  <Rich text={r.text} strongClass="text-[#FFC93C] font-extrabold underline decoration-[#FF8A5B]/70 underline-offset-4" />
+                  <Rich text={r.text} strongClass="text-[#FFC93C] font-extrabold underline decoration-[#FF8A5B]/75 underline-offset-4" />
                 </p>
               </PolyPanel>
             );
           })}
         </div>
 
-        {/* Nút Khóa Tâm La Bàn ở giao điểm 4 cánh */}
         <motion.div
           initial={{ opacity: 0, scale: 0.4, rotate: -60 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -1005,16 +1351,16 @@ function Slide04() {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-            className="absolute w-[92px] h-[92px] rounded-full border border-dashed border-[#FFC93C]/70"
+            className="absolute w-[88px] h-[88px] rounded-full border border-dashed border-[#FFC93C]/70"
           />
           <div
-            className="w-[68px] h-[68px] rounded-full flex items-center justify-center shadow-[0_0_36px_rgba(255,201,60,0.45)]"
+            className="w-[64px] h-[64px] rounded-full flex items-center justify-center shadow-[0_0_36px_rgba(255,201,60,0.45)]"
             style={{
               background: 'radial-gradient(circle, #102C6E 0%, #06143A 100%)',
               boxShadow: `0 0 0 2.5px ${GOLD}, 0 12px 30px rgba(0,0,0,0.6)`
             }}
           >
-            <Compass className="w-8 h-8" style={{ color: GOLD }} />
+            <Compass className="w-7 h-7" style={{ color: GOLD }} />
           </div>
         </motion.div>
       </Content>
@@ -1022,20 +1368,20 @@ function Slide04() {
   );
 }
 
-// --- 05. MỤC TIÊU, PHƯƠNG PHÁP, PHẠM VI, ĐỐI TƯỢNG (Bản thiết kế 3 phân khu bất đối xứng) ---
+// --- 04. MỤC TIÊU, PHƯƠNG PHÁP, PHẠM VI, ĐỐI TƯỢNG (Chữ to rõ toàn trang) ---
 function SectionRibbon({ icon: Icon, title, color = GOLD }) {
   return (
     <div className="flex items-center gap-3">
       <div
-        className="inline-flex items-center gap-2.5 pl-3.5 pr-6 py-1.5 shadow-md"
+        className="inline-flex items-center gap-2.5 pl-4 pr-6 py-1.5 shadow-md"
         style={{
           background: color,
           color: NAVY_TEXT,
           clipPath: 'polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)'
         }}
       >
-        <Icon className="w-4 h-4 shrink-0" />
-        <span className="font-head text-[15.5px] font-black uppercase tracking-[0.08em]">{title}</span>
+        <Icon className="w-[18px] h-[18px] shrink-0" />
+        <span className="font-head text-[17px] font-black uppercase tracking-[0.07em]">{title}</span>
       </div>
       <div
         className="h-[2px] flex-1 rounded-full"
@@ -1045,22 +1391,20 @@ function SectionRibbon({ icon: Icon, title, color = GOLD }) {
   );
 }
 
-function Slide05() {
+function Slide04() {
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Mục tiêu, phương pháp, phạm vi và đối tượng nghiên cứu</SlideTitle>
 
-      <Content className="flex flex-col justify-between gap-4">
-        {/* TẦNG TRÊN: Cột trái = Lộ trình 3 Mục tiêu | Cột phải = Tổ hợp Phương pháp */}
-        <div className="grid grid-cols-[1.05fr_0.95fr] gap-7 flex-1 min-h-0">
-          {/* TRÁI: Mục tiêu nghiên cứu dạng Trục Timeline 3 Cột Mốc (không bọc khung chữ nhật lớn) */}
+      <Content className="flex flex-col justify-between gap-3.5">
+        <div className="grid grid-cols-[1.04fr_0.96fr] gap-6 flex-1 min-h-0">
+          {/* TRÁI: Mục tiêu nghiên cứu */}
           <div className="flex flex-col">
             <motion.div {...fadeX(0.15, -20)}>
               <SectionRibbon icon={Target} title="Mục tiêu nghiên cứu" color={GOLD} />
             </motion.div>
 
-            <div className="relative flex-1 flex flex-col justify-between pl-5 mt-3">
-              {/* Trục dọc phát sáng */}
+            <div className="relative flex-1 flex flex-col justify-between pl-5 mt-2.5">
               <motion.div
                 initial={{ scaleY: 0 }}
                 animate={{ scaleY: 1 }}
@@ -1076,8 +1420,8 @@ function Slide05() {
                   className="relative flex items-center gap-3.5"
                 >
                   <div className="relative z-10 -ml-[18px]">
-                    <HexCrest size={42} fill={GOLD}>
-                      <span className="font-head text-[15px] font-black" style={{ color: NAVY_TEXT }}>
+                    <HexCrest size={44} fill={GOLD}>
+                      <span className="font-head text-[16px] font-black" style={{ color: NAVY_TEXT }}>
                         0{i + 1}
                       </span>
                     </HexCrest>
@@ -1087,63 +1431,61 @@ function Slide05() {
                     clip="polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%)"
                     accent={GOLD}
                     className="flex-1"
-                    innerClass="px-5 py-4"
+                    innerClass="px-5 py-3.5"
                   >
-                    <p className="text-[15.5px] leading-[1.48] text-white/95">{o}</p>
+                    <p className="text-[17.8px] leading-[1.44] font-medium text-white">{o}</p>
                   </PolyPanel>
                 </motion.div>
               ))}
             </div>
           </div>
 
-          {/* PHẢI: Phương pháp nghiên cứu (Thẻ nguồn dữ liệu vát góc + 3 thanh Chevron bậc thang) */}
+          {/* PHẢI: Phương pháp nghiên cứu */}
           <div className="flex flex-col">
             <motion.div {...fadeX(0.2, 20)}>
               <SectionRibbon icon={FlaskConical} title="Phương pháp nghiên cứu" color="#7CC4FF" />
             </motion.div>
 
-            <div className="flex-1 flex flex-col justify-between mt-3">
-              {/* Khối Dữ liệu sử dụng */}
+            <div className="flex-1 flex flex-col justify-between mt-2.5">
               <PolyPanel
                 {...fadeUp(0.3, 18)}
                 clip="polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px))"
                 accent="#7CC4FF"
-                innerClass="px-4 py-3.5 flex items-start gap-3.5"
+                innerClass="px-4 py-3 flex items-start gap-3.5"
               >
-                <HexCrest size={42} fill="#7CC4FF">
-                  <Database className="w-[18px] h-[18px]" style={{ color: NAVY_TEXT }} />
+                <HexCrest size={44} fill="#7CC4FF">
+                  <Database className="w-5 h-5" style={{ color: NAVY_TEXT }} />
                 </HexCrest>
-                <p className="text-[15.2px] leading-[1.5] text-white/95">
-                  <strong className="text-[#7CC4FF]">Dữ liệu sử dụng:</strong> {research.data}
+                <p className="text-[17px] leading-[1.46] font-medium text-white">
+                  <strong className="text-[#7CC4FF] font-extrabold">Dữ liệu sử dụng:</strong> {research.data}
                 </p>
               </PolyPanel>
 
               <motion.p
                 {...fadeUp(0.42, 10)}
-                className="text-[15px] font-medium text-sky-100/95 pl-1 my-1"
+                className="text-[17px] font-semibold text-sky-100 pl-1"
               >
                 {research.methodsIntro}
               </motion.p>
 
-              {/* 3 Thanh Chevron xếp bậc thang */}
               <div className="flex flex-col gap-2">
                 {research.methods.map((m, i) => (
                   <PolyPanel
                     key={m}
                     {...fadeX(0.48 + i * 0.1, 26)}
-                    style={{ marginLeft: i * 16 }}
+                    style={{ marginLeft: i * 14 }}
                     clip="polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)"
                     accent="#7CC4FF"
-                    innerClass="pl-4 pr-6 py-2.5 flex items-center gap-3"
+                    innerClass="pl-4 pr-6 py-2.5 flex items-center gap-3.5"
                   >
                     <span
                       className="w-6 h-6 rotate-45 rounded-[4px] flex items-center justify-center shrink-0 ml-1"
                       style={{ background: '#7CC4FF', color: NAVY_TEXT }}
                     >
-                      <span className="-rotate-45 font-head text-[11px] font-black">{i + 1}</span>
+                      <span className="-rotate-45 font-head text-[12px] font-black">{i + 1}</span>
                     </span>
-                    <span className="font-head text-[16px] font-semibold text-white flex-1">{m}</span>
-                    <CircleCheck className="w-4 h-4 text-[#7CC4FF] shrink-0" />
+                    <span className="font-head text-[18px] font-bold text-white flex-1">{m}</span>
+                    <CircleCheck className="w-5 h-5 text-[#7CC4FF] shrink-0" />
                   </PolyPanel>
                 ))}
               </div>
@@ -1151,16 +1493,14 @@ function Slide05() {
           </div>
         </div>
 
-        {/* TẦNG DƯỚI: Thanh Dock Ngang Đôi (Phạm vi nghiên cứu + Đối tượng nghiên cứu) */}
-        <div className="grid grid-cols-[1.35fr_0.85fr] gap-7 h-[116px] shrink-0">
-          {/* Phạm vi nghiên cứu: Thanh Ticket Kép */}
+        {/* TẦNG DƯỚI: Phạm vi nghiên cứu + Đối tượng nghiên cứu */}
+        <div className="grid grid-cols-[1.35fr_0.85fr] gap-6 h-[116px] shrink-0">
           <PolyPanel
             {...fadeUp(0.6, 20)}
             clip="polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)"
             accent="#FFB4A2"
             innerClass="flex items-stretch h-full"
           >
-            {/* Nhãn dọc bên trái */}
             <div
               className="px-5 flex flex-col justify-center gap-1 shrink-0"
               style={{
@@ -1170,7 +1510,7 @@ function Slide05() {
             >
               <div className="flex items-center gap-2 text-[#FFB4A2]">
                 <MapPin className="w-5 h-5" />
-                <span className="font-head text-[15px] font-black uppercase tracking-[0.08em]">
+                <span className="font-head text-[16px] font-black uppercase tracking-[0.06em]">
                   Phạm vi
                   <br />
                   nghiên cứu
@@ -1178,18 +1518,19 @@ function Slide05() {
               </div>
             </div>
 
-            {/* 2 Khoang Không gian | Thời gian */}
             <div className="flex-1 grid grid-cols-2 divide-x divide-white/15">
               {research.scope.map((s) => {
                 const Icon = s.icon;
                 return (
                   <div key={s.label} className="px-4 flex items-center gap-3">
-                    <HexCrest size={40} fill="rgba(255,180,162,0.2)" stroke="#FFB4A2">
-                      <Icon className="w-[18px] h-[18px] text-[#FFB4A2]" />
+                    <HexCrest size={42} fill="rgba(255,180,162,0.22)" stroke="#FFB4A2">
+                      <Icon className="w-5 h-5 text-[#FFB4A2]" />
                     </HexCrest>
                     <div className="min-w-0">
-                      <div className="text-[13px] text-white/70 font-medium">{s.label}</div>
-                      <div className="font-head text-[17.5px] font-bold text-white mt-0.5 whitespace-nowrap">{s.value}</div>
+                      <div className="text-[15px] text-amber-100/90 font-semibold">{s.label}</div>
+                      <div className="font-head text-[19.5px] font-extrabold text-white mt-0.5 whitespace-nowrap">
+                        {s.value}
+                      </div>
                     </div>
                   </div>
                 );
@@ -1197,7 +1538,6 @@ function Slide05() {
             </div>
           </PolyPanel>
 
-          {/* Đối tượng nghiên cứu: Biểu trưng Tâm Ngắm Nổi Bật */}
           <PolyPanel
             {...fadeUp(0.68, 20)}
             clip="polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))"
@@ -1205,18 +1545,17 @@ function Slide05() {
             glowPos="100% 50%"
             innerClass="px-6 flex items-center gap-4 h-full"
           >
-            {/* Vòng tròn đồng tâm mờ trang trí góc phải */}
             <div className="pointer-events-none absolute -right-8 top-1/2 -translate-y-1/2 w-36 h-36 rounded-full border border-[#5EEAD4]/20" />
             <div className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 w-24 h-24 rounded-full border border-[#5EEAD4]/25" />
 
-            <HexCrest size={52} fill="#5EEAD4">
+            <HexCrest size={54} fill="#5EEAD4">
               <Crosshair className="w-6 h-6" style={{ color: NAVY_TEXT }} />
             </HexCrest>
             <div className="relative z-10">
-              <div className="font-head text-[13.5px] font-black uppercase tracking-[0.14em] text-[#5EEAD4]">
+              <div className="font-head text-[15px] font-black uppercase tracking-[0.12em] text-[#5EEAD4]">
                 Đối tượng nghiên cứu
               </div>
-              <div className="font-head text-[22px] font-extrabold text-white mt-1 leading-snug">
+              <div className="font-head text-[23.5px] font-extrabold text-white mt-1 leading-snug">
                 {research.subject}
               </div>
             </div>
@@ -1227,9 +1566,9 @@ function Slide05() {
   );
 }
 
-// --- 06. KẾT CẤU ĐỀ TÀI (3 Đại Kỳ Chevron Bậc Thang Ôm Vòng HaUI) ---
-function Slide06() {
-  const stepMargins = [0, 28, 56];
+// --- 05. KẾT CẤU ĐỀ TÀI ---
+function Slide05() {
+  const stepMargins = [0, 22, 44];
   return (
     <div className="w-full h-full relative text-white">
       {/* Tâm vòng tại x=240, y=400 */}
@@ -1238,17 +1577,17 @@ function Slide06() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
         className="absolute flex flex-col items-center justify-center text-center"
-        style={{ left: 240 - 150, top: 400 - 100, width: 300, height: 200 }}
+        style={{ left: 240 - 155, top: 400 - 105, width: 310, height: 210 }}
       >
-        <div className="w-14 h-[2px] mb-3 rounded-full" style={{ background: GOLD }} />
-        <div className="font-head text-[44px] leading-[1.05] font-black" style={{ color: GOLD }}>
+        <div className="w-16 h-[2.5px] mb-3 rounded-full" style={{ background: GOLD }} />
+        <div className="font-head text-[46px] leading-[1.05] font-black" style={{ color: GOLD }}>
           KẾT CẤU
         </div>
-        <div className="font-head text-[34px] leading-tight font-bold tracking-[0.1em] mt-1">ĐỀ TÀI</div>
-        <div className="w-14 h-[2px] mt-3 rounded-full" style={{ background: GOLD }} />
+        <div className="font-head text-[36px] leading-tight font-bold tracking-[0.1em] mt-1">ĐỀ TÀI</div>
+        <div className="w-16 h-[2.5px] mt-3 rounded-full" style={{ background: GOLD }} />
       </motion.div>
 
-      <div className="absolute left-[535px] right-[48px] top-[106px] bottom-[68px] flex flex-col justify-center gap-7">
+      <div className="absolute left-[520px] right-[40px] top-[102px] bottom-[62px] flex flex-col justify-center gap-6">
         {chapters.map((c, i) => (
           <motion.div
             key={c.num}
@@ -1256,10 +1595,9 @@ function Slide06() {
             style={{ marginLeft: stepMargins[i] }}
             className="relative flex items-center"
           >
-            {/* Huy hiệu lục giác Vàng lớn đè lên cạnh trái */}
             <div className="relative z-20 -mr-7">
-              <HexCrest size={74} fill={GOLD}>
-                <span className="font-head text-[28px] font-black" style={{ color: NAVY_TEXT }}>
+              <HexCrest size={76} fill={GOLD}>
+                <span className="font-head text-[29px] font-black" style={{ color: NAVY_TEXT }}>
                   0{i + 1}
                 </span>
               </HexCrest>
@@ -1269,28 +1607,31 @@ function Slide06() {
               clip="polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%)"
               accent={GOLD}
               className="flex-1"
-              innerClass="pl-11 pr-10 py-5 flex items-center justify-between gap-4"
+              innerClass="pl-11 pr-11 py-5 flex items-center justify-between gap-4"
             >
               <div>
                 <span
-                  className="inline-block px-3 py-0.5 text-[13px] font-black tracking-[0.2em] uppercase mb-1.5"
+                  className="inline-block px-3.5 py-0.5 text-[15px] font-black tracking-[0.18em] uppercase mb-1.5"
                   style={{
-                    background: 'rgba(255,201,60,0.2)',
+                    background: 'rgba(255,201,60,0.22)',
                     color: GOLD,
                     borderLeft: `3px solid ${GOLD}`
                   }}
                 >
                   {c.num}
                 </span>
-                <div className="font-head text-[21.5px] font-semibold leading-[1.35] text-white">
+                <div className="font-head text-[23.5px] font-bold leading-[1.34] text-white">
                   {c.text}
                 </div>
               </div>
 
-              {/* Chữ số La Mã chìm nghệ thuật bên phải */}
               <span
-                className="font-head text-[56px] leading-none font-black select-none shrink-0"
-                style={{ WebkitTextStroke: '1.5px rgba(255,201,60,0.28)', color: 'transparent' }}
+                className="font-head text-[54px] leading-none font-black select-none shrink-0"
+                style={{
+                  WebkitTextStroke: '1.5px rgba(255,201,60,0.32)',
+                  paintOrder: 'stroke fill',
+                  color: 'transparent'
+                }}
               >
                 {c.roman}
               </span>
@@ -1302,145 +1643,160 @@ function Slide06() {
   );
 }
 
-// --- 07. THỨ NHẤT – DANH MỤC TÍN DỤNG ---
-function Slide07({ print }) {
+// --- 06. THỨ NHẤT – DANH MỤC TÍN DỤNG (Số liệu hiện vĩnh viễn) ---
+const PORTFOLIO_SERIES = [
+  { key: 'a', name: 'Cá nhân và hộ kinh doanh', color: CH_BLUE, topColor: '#1E8FE0', format: vnPct, labelColor: '#0E2A63' },
+  { key: 'b', name: 'Trung và dài hạn', color: CH_ORANGE, topColor: '#FFB547', format: vnPct, labelColor: '#9A3412' }
+];
+
+function Slide06({ print }) {
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Nội dung và kết quả nghiên cứu</SlideTitle>
       <Content className="flex gap-7">
         <FindingAside num="01" label="Thứ nhất" text="Danh mục tín dụng vẫn tập trung vào bán lẻ" />
-        <WhiteCard className="flex-1 px-7 pt-6 pb-4">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex gap-6">
+        <WhiteCard className="flex-1 px-7 pt-5 pb-3 flex flex-col">
+          <div className="flex items-center justify-between mb-1">
+            <div className="flex gap-7">
               <LegendChip color={CH_BLUE} label="Cá nhân và hộ kinh doanh" />
               <LegendChip color={CH_ORANGE} label="Trung và dài hạn" />
             </div>
-            <span className="text-[13px] text-slate-500 font-medium">Đơn vị: %</span>
+            <span className="text-[16px] text-slate-700 font-bold">Đơn vị: %</span>
           </div>
-          <BarChart width={800} height={440} data={portfolioData} margin={{ top: 34, right: 10, left: -10, bottom: 0 }} barGap={10} barCategoryGap="24%">
-            <defs>
-              <linearGradient id="g7a" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1A8AD8" />
-                <stop offset="100%" stopColor={CH_BLUE} />
-              </linearGradient>
-              <linearGradient id="g7b" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#FFB547" />
-                <stop offset="100%" stopColor={CH_ORANGE} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#E2E8F0" />
-            <XAxis dataKey="year" tick={axisTick} axisLine={{ stroke: '#CBD5E1' }} tickLine={false} />
-            <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} tick={yTick} axisLine={false} tickLine={false} />
-            <Tooltip cursor={{ fill: 'rgba(10,114,186,0.06)' }} content={<ChartTip render={(p) => vnPct(p.value)} />} />
-            <Bar dataKey="a" name="Cá nhân và hộ kinh doanh" fill="url(#g7a)" radius={[8, 8, 0, 0]} isAnimationActive={!print} animationBegin={350} animationDuration={1100}>
-              <LabelList dataKey="a" position="top" offset={10} formatter={vnPct} fill="#0F172A" fontSize={17} fontWeight={800} />
-            </Bar>
-            <Bar dataKey="b" name="Trung và dài hạn" fill="url(#g7b)" radius={[8, 8, 0, 0]} isAnimationActive={!print} animationBegin={600} animationDuration={1100}>
-              <LabelList dataKey="b" position="top" offset={10} formatter={vnPct} fill="#0F172A" fontSize={17} fontWeight={800} />
-            </Bar>
-          </BarChart>
+          <PermanentGroupedBarChart
+            data={portfolioData}
+            series={PORTFOLIO_SERIES}
+            yMax={100}
+            yTicks={[0, 20, 40, 60, 80, 100]}
+            leftPad={52}
+            barWidth={78}
+            barGap={16}
+            labelFontSize={19}
+            print={print}
+          />
         </WhiteCard>
       </Content>
     </div>
   );
 }
 
-// --- 08. THỨ HAI – NỢ NHÓM 5 ---
-function Slide08({ print }) {
-  const raw = { n3: 'raw3', n4: 'raw4', n5: 'raw5' };
+// --- 07. THỨ HAI – NỢ NHÓM 5 (Đơn vị: Triệu đồng & Số liệu hiện vĩnh viễn trên cả 9 cột) ---
+const DEBT_GROUP_SERIES = [
+  {
+    key: 'n3',
+    name: 'Nhóm 3',
+    color: CH_BLUE,
+    topColor: '#1E8FE0',
+    format: vnNum,
+    tooltipFormat: (v) => `${vnNum(v)} triệu đồng`,
+    labelColor: '#0E2A63'
+  },
+  {
+    key: 'n4',
+    name: 'Nhóm 4',
+    color: CH_ORANGE,
+    topColor: '#FFB547',
+    format: vnNum,
+    tooltipFormat: (v) => `${vnNum(v)} triệu đồng`,
+    labelColor: '#9A3412'
+  },
+  {
+    key: 'n5',
+    name: 'Nhóm 5',
+    color: CH_NAVY,
+    topColor: '#1A5490',
+    format: vnNum,
+    tooltipFormat: (v) => `${vnNum(v)} triệu đồng`,
+    labelColor: '#B91C1C'
+  }
+];
+
+function Slide07({ print }) {
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Nội dung và kết quả nghiên cứu</SlideTitle>
       <Content className="flex gap-7">
         <FindingAside num="02" label="Thứ hai" text="Nợ nhóm 5 tăng mạnh so với năm 2023" />
-        <WhiteCard className="flex-1 px-7 pt-6 pb-4">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex gap-6">
+        <WhiteCard className="flex-1 px-7 pt-5 pb-3 flex flex-col">
+          <div className="flex items-center justify-between mb-1">
+            <div className="flex gap-7">
               <LegendChip color={CH_BLUE} label="Nhóm 3" />
               <LegendChip color={CH_ORANGE} label="Nhóm 4" />
               <LegendChip color={CH_NAVY} label="Nhóm 5" />
             </div>
-            <span className="text-[13px] text-slate-500 font-medium">Đơn vị: tỷ đồng</span>
+            <span className="text-[16px] text-slate-700 font-bold">Đơn vị: Triệu đồng</span>
           </div>
-          <BarChart width={800} height={440} data={debtGroupData} margin={{ top: 34, right: 10, left: 0, bottom: 0 }} barGap={8} barCategoryGap="20%">
-            <defs>
-              <linearGradient id="g8n5" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#174F86" />
-                <stop offset="100%" stopColor={CH_NAVY} />
-              </linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#E2E8F0" />
-            <XAxis dataKey="year" tick={axisTick} axisLine={{ stroke: '#CBD5E1' }} tickLine={false} />
-            <YAxis domain={[0, 7000]} ticks={[0, 1000, 2000, 3000, 4000, 5000, 6000, 7000]} tickFormatter={vnNum} tick={yTick} axisLine={false} tickLine={false} />
-            <Tooltip
-              cursor={{ fill: 'rgba(10,114,186,0.06)' }}
-              content={<ChartTip render={(p) => `${vnNum(p.payload[raw[p.dataKey]])} tr.đ`} />}
-            />
-            <Bar dataKey="n3" name="Nhóm 3" fill={CH_BLUE} radius={[7, 7, 0, 0]} isAnimationActive={!print} animationBegin={300} animationDuration={1000}>
-              <LabelList dataKey="n3" position="top" offset={9} formatter={vnNum} fill="#0F172A" fontSize={15} fontWeight={800} />
-            </Bar>
-            <Bar dataKey="n4" name="Nhóm 4" fill={CH_ORANGE} radius={[7, 7, 0, 0]} isAnimationActive={!print} animationBegin={500} animationDuration={1000}>
-              <LabelList dataKey="n4" position="top" offset={9} formatter={vnNum} fill="#0F172A" fontSize={15} fontWeight={800} />
-            </Bar>
-            <Bar dataKey="n5" name="Nhóm 5" fill="url(#g8n5)" radius={[7, 7, 0, 0]} isAnimationActive={!print} animationBegin={750} animationDuration={1300}>
-              <LabelList dataKey="n5" position="top" offset={9} formatter={vnNum} fill="#B91C1C" fontSize={16} fontWeight={900} />
-            </Bar>
-          </BarChart>
+          <PermanentGroupedBarChart
+            data={debtGroupData}
+            series={DEBT_GROUP_SERIES}
+            yMax={7000000}
+            yTicks={[0, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000]}
+            yFormat={vnNum}
+            leftPad={88}
+            barWidth={54}
+            barGap={16}
+            labelFontSize={14.5}
+            print={print}
+          />
         </WhiteCard>
       </Content>
     </div>
   );
 }
 
-// --- 09. THỨ BA – TỶ LỆ NỢ QUÁ HẠN & NỢ XẤU ---
-function Slide09({ print }) {
+// --- 08. THỨ BA – TỶ LỆ NỢ QUÁ HẠN & NỢ XẤU (Số liệu hiện vĩnh viễn trên cả 6 điểm) ---
+const RATIO_SERIES = [
+  { key: 'qh', name: 'Nợ quá hạn', color: CH_BLUE, labelColor: CH_BLUE },
+  { key: 'xau', name: 'Nợ xấu', color: CH_ORANGE, labelColor: '#C2410C' }
+];
+
+function Slide08({ print }) {
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Nội dung và kết quả nghiên cứu</SlideTitle>
       <Content className="flex gap-7">
         <FindingAside num="03" label="Thứ ba" text="Tỷ lệ nợ quá hạn và nợ xấu vẫn đáng chú ý" />
-        <WhiteCard className="flex-1 px-7 pt-6 pb-4">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex gap-6">
+        <WhiteCard className="flex-1 px-7 pt-5 pb-3 flex flex-col">
+          <div className="flex items-center justify-between mb-1">
+            <div className="flex gap-7">
               <LegendChip color={CH_BLUE} label="Nợ quá hạn" line />
               <LegendChip color={CH_ORANGE} label="Nợ xấu" line />
             </div>
-            <span className="text-[13px] text-slate-500 font-medium">Đơn vị: %</span>
+            <span className="text-[16px] text-slate-700 font-bold">Đơn vị: %</span>
           </div>
-          <LineChart width={800} height={440} data={ratioData} margin={{ top: 40, right: 50, left: -10, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#E2E8F0" />
-            <XAxis dataKey="year" tick={axisTick} axisLine={{ stroke: '#CBD5E1' }} tickLine={false} padding={{ left: 50, right: 10 }} />
-            <YAxis domain={[0, 10]} ticks={[0, 2, 4, 6, 8, 10]} tick={yTick} axisLine={false} tickLine={false} />
-            <Tooltip content={<ChartTip render={(p) => vnPct(p.value)} />} />
-            <Line type="monotone" dataKey="qh" name="Nợ quá hạn" stroke={CH_BLUE} strokeWidth={4.5} dot={{ r: 7, fill: '#fff', stroke: CH_BLUE, strokeWidth: 3.5 }} activeDot={{ r: 9 }} isAnimationActive={!print} animationBegin={300} animationDuration={1400}>
-              <LabelList dataKey="qh" position="top" offset={16} formatter={vnPct} fill={CH_BLUE} fontSize={18} fontWeight={800} />
-            </Line>
-            <Line type="monotone" dataKey="xau" name="Nợ xấu" stroke={CH_ORANGE} strokeWidth={4.5} dot={{ r: 7, fill: '#fff', stroke: CH_ORANGE, strokeWidth: 3.5 }} activeDot={{ r: 9 }} isAnimationActive={!print} animationBegin={700} animationDuration={1400}>
-              <LabelList dataKey="xau" position="top" offset={16} formatter={vnPct} fill="#C2410C" fontSize={18} fontWeight={800} />
-            </Line>
-          </LineChart>
+          <PermanentLineChart data={ratioData} series={RATIO_SERIES} print={print} />
         </WhiteCard>
       </Content>
     </div>
   );
 }
 
-// --- 10. THỨ TƯ – TRÍCH LẬP DỰ PHÒNG (BẢNG) ---
-function Slide10() {
+// --- 09. THỨ TƯ – TRÍCH LẬP DỰ PHÒNG (Cập nhật nội dung nhận định năm 2025 + bảng chữ to) ---
+function Slide09() {
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Nội dung và kết quả nghiên cứu</SlideTitle>
       <Content className="flex gap-7">
-        <FindingAside num="04" label="Thứ tư" text="Về tình hình trích lập dự phòng và khả năng bao phủ nợ xấu" />
-        <WhiteCard className="flex-1 px-7 pt-6 pb-5 flex flex-col">
+        <FindingAside
+          num="04"
+          label="Thứ tư"
+          compact
+          text="Tình hình trích lập dự phòng và khả năng bao phủ nợ xấu có xu hướng giảm vào năm 2025"
+        />
+        <WhiteCard className="flex-1 px-6 pt-5 pb-4 flex flex-col">
           <div className="text-center">
-            <div className="font-head text-[17px] font-bold text-[#0E2A63] leading-snug">
+            <div className="font-head text-[19px] font-extrabold text-[#0E2A63] leading-snug">
               Bảng: Tình hình trích lập dự phòng và khả năng bù đắp nợ xấu tại VIB giai đoạn 2023–2025
             </div>
-            <div className="text-[13px] italic text-slate-500 text-right mt-1">Đơn vị: Triệu đồng</div>
+            <div className="text-[15.5px] italic font-semibold text-slate-600 text-right mt-1">
+              Đơn vị: Triệu đồng
+            </div>
           </div>
-          <div className="mt-2 rounded-xl overflow-hidden border border-slate-200 flex-1 flex flex-col">
-            <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] text-white font-head font-bold text-[16px]" style={{ background: CH_BLUE }}>
+          <div className="mt-2 rounded-xl overflow-hidden border border-slate-300 flex-1 flex flex-col">
+            <div
+              className="grid grid-cols-[1.55fr_1fr_1fr_1fr] text-white font-head font-extrabold text-[18px]"
+              style={{ background: CH_BLUE }}
+            >
               <div className="px-4 py-3">Chỉ tiêu</div>
               {['2023', '2024', '2025'].map((y) => (
                 <div key={y} className="px-4 py-3 text-right">
@@ -1454,17 +1810,27 @@ function Slide10() {
                   key={r.label}
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.45 + i * 0.08, ease: EASE }}
-                  className={`flex-1 grid grid-cols-[1.5fr_1fr_1fr_1fr] items-center text-[16px] border-t border-slate-200 ${
+                  transition={{ duration: 0.5, delay: 0.35 + i * 0.07, ease: EASE }}
+                  className={`flex-1 grid grid-cols-[1.55fr_1fr_1fr_1fr] items-center text-[18px] border-t border-slate-200 ${
                     r.ratio ? 'bg-amber-50' : i % 2 ? 'bg-slate-50' : 'bg-white'
                   }`}
                 >
-                  <div className={`px-4 py-2 ${r.strong || r.ratio ? 'font-bold text-[#0E2A63]' : 'text-slate-700'}`}>{r.label}</div>
+                  <div
+                    className={`px-4 py-2 ${
+                      r.strong || r.ratio ? 'font-extrabold text-[#0E2A63]' : 'font-semibold text-slate-800'
+                    }`}
+                  >
+                    {r.label}
+                  </div>
                   {r.v.map((v, j) => (
                     <div
                       key={j}
                       className={`px-4 py-2 text-right tabular-nums ${
-                        r.ratio ? 'font-extrabold text-[#C2410C]' : r.strong ? 'font-bold text-[#0E2A63]' : 'text-slate-800'
+                        r.ratio
+                          ? 'font-black text-[#C2410C]'
+                          : r.strong
+                          ? 'font-extrabold text-[#0E2A63]'
+                          : 'font-semibold text-slate-800'
                       }`}
                     >
                       {v}
@@ -1480,14 +1846,13 @@ function Slide10() {
   );
 }
 
-// --- 11. ĐÁNH GIÁ CHUNG THỰC TRẠNG (Ma trận 2 Tầng x 3 Trụ Cột Vát Góc – hoàn toàn khác bố cục 2 ô cũ) ---
+// --- 10. ĐÁNH GIÁ CHUNG THỰC TRẠNG (Ma trận 2 Tầng × 3 Trụ Cột – Chữ to 18px) ---
 function AssessmentTier({ title, items, icon: Icon, color, baseDelay }) {
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      {/* Thanh Dải Tiêu Đề Phân Tầng + Đường Mạch Kết Nối 3 Cột */}
-      <motion.div {...fadeX(baseDelay, -22)} className="flex items-center gap-4 mb-3 shrink-0">
+      <motion.div {...fadeX(baseDelay, -22)} className="flex items-center gap-4 mb-2.5 shrink-0">
         <div
-          className="inline-flex items-center gap-2.5 pl-4 pr-7 py-2 shadow-lg"
+          className="inline-flex items-center gap-2.5 pl-4 pr-7 py-1.5 shadow-lg"
           style={{
             background: color,
             color: NAVY_TEXT,
@@ -1495,7 +1860,7 @@ function AssessmentTier({ title, items, icon: Icon, color, baseDelay }) {
           }}
         >
           <Icon className="w-5 h-5 shrink-0" />
-          <span className="font-head text-[18px] font-black uppercase tracking-[0.06em]">{title}</span>
+          <span className="font-head text-[19px] font-black uppercase tracking-[0.06em]">{title}</span>
         </div>
         <div
           className="h-[2px] flex-1 rounded-full"
@@ -1503,7 +1868,6 @@ function AssessmentTier({ title, items, icon: Icon, color, baseDelay }) {
         />
       </motion.div>
 
-      {/* 3 Trụ Cột Ngang Độc Lập */}
       <div className="grid grid-cols-3 gap-5 flex-1 min-h-0">
         {items.map((t, i) => (
           <PolyPanel
@@ -1511,24 +1875,25 @@ function AssessmentTier({ title, items, icon: Icon, color, baseDelay }) {
             {...fadeUp(baseDelay + 0.14 + i * 0.1, 22)}
             clip="polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 16px 100%, 0 calc(100% - 16px))"
             accent={color}
-            innerClass="px-5 py-4 flex flex-col justify-between h-full"
+            innerClass="px-5 py-3.5 flex flex-col justify-between h-full"
           >
-            {/* Thanh sáng đỉnh thẻ */}
             <span
               className="absolute top-0 left-6 w-16 h-[3.5px] rounded-b-full"
               style={{ background: color }}
             />
-
-            {/* Số chìm nghệ thuật góc dưới phải */}
             <span
-              className="pointer-events-none select-none absolute right-4 bottom-1 font-head text-[64px] leading-none font-black"
-              style={{ WebkitTextStroke: `1.5px ${color}30`, color: 'transparent' }}
+              className="pointer-events-none select-none absolute right-4 bottom-1 font-head text-[58px] leading-none font-black"
+              style={{
+                WebkitTextStroke: `1.5px ${color}28`,
+                paintOrder: 'stroke fill',
+                color: 'transparent'
+              }}
             >
               0{i + 1}
             </span>
 
             <div className="flex items-center gap-3">
-              <HexCrest size={38} fill={color}>
+              <HexCrest size={36} fill={color}>
                 <span className="font-head text-[14px] font-black" style={{ color: NAVY_TEXT }}>
                   0{i + 1}
                 </span>
@@ -1539,7 +1904,9 @@ function AssessmentTier({ title, items, icon: Icon, color, baseDelay }) {
               />
             </div>
 
-            <p className="relative z-10 text-[16px] leading-[1.5] text-white/95 my-auto pt-1.5">{t}</p>
+            <p className="relative z-10 text-[18px] leading-[1.43] font-medium text-white my-auto pt-1">
+              {t}
+            </p>
           </PolyPanel>
         ))}
       </div>
@@ -1547,11 +1914,11 @@ function AssessmentTier({ title, items, icon: Icon, color, baseDelay }) {
   );
 }
 
-function Slide11() {
+function Slide10() {
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Đánh giá chung thực trạng</SlideTitle>
-      <Content className="flex flex-col gap-5">
+      <Content className="flex flex-col gap-4">
         <AssessmentTier
           title="Kết quả đạt được"
           items={assessment.achieved}
@@ -1571,8 +1938,8 @@ function Slide11() {
   );
 }
 
-// --- 12. NGUYÊN NHÂN (Sơ Đồ Xương Cá / Đối Lưu 2 Cánh Hội Tụ Về Trục Giữa – Thay Bỏ Hoàn Toàn 2 Hộp Đơn Giản) ---
-function Slide12() {
+// --- 11. NGUYÊN NHÂN (Sơ Đồ Đối Lưu 2 Cánh Hội Tụ – Chữ to 17.6px & 18.5px) ---
+function Slide11() {
   const objColor = '#7CC4FF';
   const subColor = GOLD;
 
@@ -1580,11 +1947,10 @@ function Slide12() {
     <div className="w-full h-full relative text-white">
       <SlideTitle>Nguyên nhân</SlideTitle>
 
-      <Content className="grid grid-cols-[minmax(0,1fr)_72px_minmax(0,1fr)] items-stretch">
-        {/* CÁNH TRÁI: KHÁCH QUAN (5 mũi tên đa giác hướng vào trục hội tụ) */}
+      <Content className="grid grid-cols-[minmax(0,1fr)_58px_minmax(0,1fr)] items-stretch">
+        {/* CÁNH TRÁI: KHÁCH QUAN */}
         <div className="flex flex-col">
-          {/* Đầu mục Khách quan dạng Cờ Chevron hướng vào tâm */}
-          <motion.div {...fadeX(0.14, -26)} className="flex items-center mb-3 shrink-0">
+          <motion.div {...fadeX(0.14, -26)} className="flex items-center mb-2.5 shrink-0">
             <div className="relative z-20 -mr-4">
               <HexCrest size={50} fill={objColor}>
                 <Globe className="w-6 h-6" style={{ color: NAVY_TEXT }} />
@@ -1593,20 +1959,19 @@ function Slide12() {
             <div
               className="flex-1 pl-7 pr-8 py-2 flex items-center justify-between"
               style={{
-                background: `linear-gradient(90deg, ${objColor} 0%, rgba(124,196,255,0.22) 100%)`,
+                background: `linear-gradient(90deg, ${objColor} 0%, rgba(124,196,255,0.24) 100%)`,
                 clipPath:
                   'polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%)'
               }}
             >
-              <span className="font-head text-[20px] font-black uppercase tracking-[0.08em]" style={{ color: NAVY_TEXT }}>
+              <span className="font-head text-[21px] font-black uppercase tracking-[0.08em]" style={{ color: NAVY_TEXT }}>
                 Khách quan
               </span>
-              <span className="font-head text-[14px] font-black tracking-widest text-white/90">05</span>
+              <span className="font-head text-[15px] font-black tracking-widest text-white">05</span>
             </div>
           </motion.div>
 
-          {/* 5 Thẻ Chevron riêng biệt nối vào trục giữa */}
-          <div className="flex-1 flex flex-col justify-between gap-2.5">
+          <div className="flex-1 flex flex-col justify-between gap-2">
             {causes.objective.map((item, i) => {
               const ItemIcon = item.icon;
               return (
@@ -1615,28 +1980,28 @@ function Slide12() {
                   {...fadeX(0.24 + i * 0.08, -28)}
                   className="relative flex items-center flex-1 min-h-0"
                 >
-                  {/* Huy hiệu lục giác số đè cạnh trái */}
                   <div className="relative z-20 -mr-4">
-                    <HexCrest size={40} fill="#081C4B" stroke={objColor}>
-                      <span className="font-head text-[13.5px] font-black text-[#7CC4FF]">
+                    <HexCrest size={42} fill="#081C4B" stroke={objColor}>
+                      <span className="font-head text-[14.5px] font-black text-[#7CC4FF]">
                         0{i + 1}
                       </span>
                     </HexCrest>
                   </div>
 
                   <PolyPanel
-                    clip="polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)"
+                    clip="polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%)"
                     accent={objColor}
                     className="flex-1 h-full"
-                    innerClass="pl-7 pr-7 py-2 flex items-center justify-between gap-3 h-full"
+                    innerClass="pl-7 pr-6 py-1.5 flex items-center justify-between gap-2.5 h-full"
                   >
-                    <p className="text-[15.6px] leading-[1.42] text-white/95 flex-1">{item.text}</p>
-                    <ItemIcon className="w-[18px] h-[18px] text-[#7CC4FF]/65 shrink-0" />
+                    <p className="text-[17.5px] leading-[1.36] font-medium text-white flex-1">
+                      {item.text}
+                    </p>
+                    <ItemIcon className="w-[18px] h-[18px] text-[#7CC4FF]/70 shrink-0" />
                   </PolyPanel>
 
-                  {/* Mạch nối ngang chạm vào trục giữa */}
                   <span
-                    className="w-3.5 h-[2px] shrink-0"
+                    className="w-3 h-[2px] shrink-0"
                     style={{ background: `linear-gradient(90deg, ${objColor}, ${objColor}40)` }}
                   />
                 </motion.div>
@@ -1645,9 +2010,8 @@ function Slide12() {
           </div>
         </div>
 
-        {/* TRỤC HỘI TỤ TRUNG TÂM (Central Convergence Spine) */}
+        {/* TRỤC HỘI TỤ TRUNG TÂM */}
         <div className="relative flex flex-col items-center justify-center">
-          {/* Thanh ray đôi phát sáng */}
           <motion.div
             initial={{ scaleY: 0 }}
             animate={{ scaleY: 1 }}
@@ -1658,8 +2022,6 @@ function Slide12() {
               boxShadow: '0 0 18px rgba(255,201,60,0.4)'
             }}
           />
-
-          {/* Các nút giao điểm dọc trên trục */}
           {[18, 36, 68, 86].map((pct, idx) => (
             <span
               key={idx}
@@ -1667,8 +2029,6 @@ function Slide12() {
               className="absolute w-3 h-3 rounded-full bg-[#06143A] border-2 shadow-[0_0_10px_rgba(255,255,255,0.5)]"
             />
           ))}
-
-          {/* Tâm Hội Tụ Rủi Ro Chính Giữa */}
           <motion.div
             initial={{ opacity: 0, scale: 0.4 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -1678,27 +2038,26 @@ function Slide12() {
             <motion.div
               animate={{ rotate: -360 }}
               transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-              className="absolute w-[68px] h-[68px] rounded-full border border-dashed border-[#FFC93C]/75"
+              className="absolute w-[62px] h-[62px] rounded-full border border-dashed border-[#FFC93C]/75"
             />
-            <HexCrest size={54} fill="#071844" stroke={GOLD}>
+            <HexCrest size={50} fill="#071844" stroke={GOLD}>
               <Zap className="w-6 h-6" style={{ color: GOLD }} />
             </HexCrest>
           </motion.div>
         </div>
 
-        {/* CÁNH PHẢI: CHỦ QUAN (4 mũi tên đa giác đối xứng hướng vào trục hội tụ) */}
+        {/* CÁNH PHẢI: CHỦ QUAN */}
         <div className="flex flex-col">
-          {/* Đầu mục Chủ quan đối xứng */}
-          <motion.div {...fadeX(0.18, 26)} className="flex items-center mb-3 shrink-0">
+          <motion.div {...fadeX(0.18, 26)} className="flex items-center mb-2.5 shrink-0">
             <div
               className="flex-1 pl-8 pr-7 py-2 flex items-center justify-between"
               style={{
-                background: `linear-gradient(270deg, ${subColor} 0%, rgba(255,201,60,0.22) 100%)`,
+                background: `linear-gradient(270deg, ${subColor} 0%, rgba(255,201,60,0.24) 100%)`,
                 clipPath: 'polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%)'
               }}
             >
-              <span className="font-head text-[14px] font-black tracking-widest text-white/90">04</span>
-              <span className="font-head text-[20px] font-black uppercase tracking-[0.08em]" style={{ color: NAVY_TEXT }}>
+              <span className="font-head text-[15px] font-black tracking-widest text-white">04</span>
+              <span className="font-head text-[21px] font-black uppercase tracking-[0.08em]" style={{ color: NAVY_TEXT }}>
                 Chủ quan
               </span>
             </div>
@@ -1709,8 +2068,7 @@ function Slide12() {
             </div>
           </motion.div>
 
-          {/* 4 Thẻ Chevron hướng mũi nhọn về trục giữa */}
-          <div className="flex-1 flex flex-col justify-between gap-3.5">
+          <div className="flex-1 flex flex-col justify-between gap-3">
             {causes.subjective.map((item, i) => {
               const ItemIcon = item.icon;
               return (
@@ -1719,27 +2077,27 @@ function Slide12() {
                   {...fadeX(0.3 + i * 0.09, 28)}
                   className="relative flex items-center flex-1 min-h-0"
                 >
-                  {/* Mạch nối ngang từ trục giữa vào thẻ */}
                   <span
-                    className="w-3.5 h-[2px] shrink-0"
+                    className="w-3 h-[2px] shrink-0"
                     style={{ background: `linear-gradient(270deg, ${subColor}, ${subColor}40)` }}
                   />
 
                   <PolyPanel
-                    clip="polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%)"
+                    clip="polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 50%)"
                     accent={subColor}
                     glowPos="100% 50%"
                     className="flex-1 h-full"
-                    innerClass="pl-7 pr-8 py-2.5 flex items-center justify-between gap-3 h-full"
+                    innerClass="pl-6 pr-8 py-2 flex items-center justify-between gap-3 h-full"
                   >
-                    <ItemIcon className="w-[19px] h-[19px] text-[#FFC93C]/70 shrink-0" />
-                    <p className="text-[16px] leading-[1.48] text-white/95 flex-1">{item.text}</p>
+                    <ItemIcon className="w-[19px] h-[19px] text-[#FFC93C]/75 shrink-0" />
+                    <p className="text-[18.2px] leading-[1.42] font-medium text-white flex-1">
+                      {item.text}
+                    </p>
                   </PolyPanel>
 
-                  {/* Huy hiệu lục giác số đè cạnh phải */}
                   <div className="relative z-20 -ml-4">
                     <HexCrest size={42} fill="#081C4B" stroke={subColor}>
-                      <span className="font-head text-[13.5px] font-black" style={{ color: GOLD }}>
+                      <span className="font-head text-[14.5px] font-black" style={{ color: GOLD }}>
                         0{i + 1}
                       </span>
                     </HexCrest>
@@ -1754,8 +2112,8 @@ function Slide12() {
   );
 }
 
-// --- 13. MỐI LIÊN HỆ HẠN CHẾ – GIẢI PHÁP – KẾT QUẢ (5 Dây Chuyền Mũi Tên Chevron Khớp Nối Liên Hoàn) ---
-function Slide13() {
+// --- 12. MỐI LIÊN HỆ HẠN CHẾ – GIẢI PHÁP – KẾT QUẢ (Chữ to 17.2px rõ ràng) ---
+function Slide12() {
   const heads = [
     {
       t: 'Hạn chế và vấn đề đặt ra',
@@ -1781,25 +2139,24 @@ function Slide13() {
   ];
 
   const rowFills = [
-    'linear-gradient(90deg, rgba(64, 20, 44, 0.84) 0%, rgba(12, 30, 78, 0.78) 100%)',
-    'linear-gradient(90deg, rgba(46, 36, 16, 0.84) 0%, rgba(12, 34, 88, 0.8) 100%)',
-    'linear-gradient(90deg, rgba(10, 48, 56, 0.84) 0%, rgba(10, 32, 82, 0.78) 100%)'
+    'linear-gradient(90deg, rgba(64, 20, 44, 0.88) 0%, rgba(12, 30, 78, 0.82) 100%)',
+    'linear-gradient(90deg, rgba(46, 36, 16, 0.88) 0%, rgba(12, 34, 88, 0.84) 100%)',
+    'linear-gradient(90deg, rgba(10, 48, 56, 0.88) 0%, rgba(10, 32, 82, 0.82) 100%)'
   ];
 
-  const cols = 'grid-cols-[46px_minmax(0,1fr)_minmax(0,1.24fr)_minmax(0,1.14fr)] gap-2';
+  const cols = 'grid-cols-[46px_minmax(0,1fr)_minmax(0,1.24fr)_minmax(0,1.15fr)] gap-2';
 
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Mối liên hệ giữa hạn chế, giải pháp đề xuất và kết quả kỳ vọng tại VIB</SlideTitle>
 
-      <Content className="flex flex-col gap-2.5">
-        {/* Thanh tiêu đề 3 chặng khớp mũi tên */}
+      <Content className="flex flex-col gap-2">
         <motion.div {...fadeUp(0.15, 12)} className={`grid ${cols} items-center shrink-0`}>
           <div />
           {heads.map((h, i) => (
             <div
               key={h.t}
-              className={`py-2.5 font-head text-[16.5px] font-black uppercase tracking-[0.04em] text-center shadow-md ${
+              className={`py-2.5 font-head text-[18px] font-black uppercase tracking-[0.03em] text-center shadow-md ${
                 i > 0 ? 'pl-6 pr-4' : 'px-4'
               }`}
               style={{ background: h.c, color: NAVY_TEXT, clipPath: h.clip }}
@@ -1809,16 +2166,14 @@ function Slide13() {
           ))}
         </motion.div>
 
-        {/* 5 Dây chuyền liên kết khớp mũi tên */}
         {linkage.map((row, r) => (
           <div key={r} className={`grid ${cols} items-stretch flex-1 min-h-0`}>
-            {/* Huy hiệu số thứ tự dòng */}
             <motion.div
               {...fadeX(0.26 + r * 0.1, -16)}
               className="flex items-center justify-center"
             >
               <HexCrest size={42} fill="#081C4B" stroke={GOLD}>
-                <span className="font-head text-[14px] font-black" style={{ color: GOLD }}>
+                <span className="font-head text-[15px] font-black" style={{ color: GOLD }}>
                   0{r + 1}
                 </span>
               </HexCrest>
@@ -1833,8 +2188,8 @@ function Slide13() {
                 clip={rowClips[c]}
                 accent={heads[c].c}
                 fill={rowFills[c]}
-                innerClass={`h-full flex items-center text-[15px] leading-[1.38] ${
-                  c === 0 ? 'pl-4 pr-6' : c === 1 ? 'pl-7 pr-6 font-medium text-amber-50' : 'pl-7 pr-5'
+                innerClass={`h-full flex items-center text-[17px] leading-[1.35] font-medium ${
+                  c === 0 ? 'pl-4 pr-6' : c === 1 ? 'pl-7 pr-6 font-semibold text-amber-50' : 'pl-7 pr-5'
                 }`}
               >
                 {c === 0 && (
@@ -1844,7 +2199,7 @@ function Slide13() {
                   />
                 )}
                 <span className="flex-1">{cell}</span>
-                {c === 1 && <ArrowRight className="w-4 h-4 text-[#FFC93C]/80 ml-2 shrink-0" />}
+                {c === 1 && <ArrowRight className="w-4 h-4 text-[#FFC93C]/85 ml-2 shrink-0" />}
                 {c === 2 && <CircleCheck className="w-4 h-4 text-[#4ADE80] ml-2 shrink-0" />}
               </PolyPanel>
             ))}
@@ -1855,40 +2210,86 @@ function Slide13() {
   );
 }
 
-// --- 14. CẢM ƠN ---
-function Slide14() {
-  const lines = ['CHÂN THÀNH CẢM ƠN', 'QUÝ HỘI ĐỒNG ĐÃ LẮNG NGHE!'];
+// --- 13. CẢM ƠN (Chữ vàng mịn liền khối tuyệt đối + Hiệu ứng Pháo Giấy Chúc Mừng) ---
+function Slide13({ print }) {
+  const [burstCount, setBurstCount] = useState(0);
+
   return (
-    <div className="w-full h-full relative text-white">
+    <div
+      onClick={() => setBurstCount((c) => c + 1)}
+      title="Nhấp chuột để bắn thêm pháo giấy chúc mừng!"
+      className="w-full h-full relative text-white cursor-pointer"
+    >
+      {!print && <ConfettiCelebration burstTrigger={burstCount} />}
+
       <InstitutionHeader />
-      <div className="absolute left-0 right-0 top-[230px] flex flex-col items-center text-center">
-        {lines.map((l, i) => (
-          <div key={l} className="overflow-hidden">
-            <motion.h1
-              initial={{ y: '105%' }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.95, delay: 0.35 + i * 0.18, ease: EASE }}
-              className="font-head text-[62px] leading-[1.22] font-black tracking-[0.02em]"
-              style={{
-                color: GOLD,
-                WebkitTextStroke: '1.5px #0B2A6E',
-                textShadow: '0 6px 24px rgba(0,0,0,0.3)'
-              }}
-            >
-              {l}
-            </motion.h1>
-          </div>
-        ))}
+
+      {/* Hào quang vàng dịu làm nổi bật tiêu đề cảm ơn */}
+      <div
+        className="pointer-events-none absolute left-1/2 top-[330px] -translate-x-1/2 -translate-y-1/2 w-[780px] h-[300px] rounded-full blur-[90px]"
+        style={{ background: 'radial-gradient(circle, rgba(255,201,60,0.22) 0%, rgba(8,26,78,0) 75%)' }}
+      />
+
+      <div className="absolute left-0 right-0 top-[204px] flex flex-col items-center text-center z-20 px-12">
+        {/* Hoa văn mở đầu sang trọng */}
+        <motion.div {...fadeUp(0.2, -10)} className="flex items-center gap-3 mb-4">
+          <span className="w-20 h-[2px] rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
+          <Sparkles className="w-5 h-5" style={{ color: GOLD }} />
+          <span className="w-20 h-[2px] rounded-full" style={{ background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
+        </motion.div>
+
+        {/* Chữ vàng liền khối sắc nét – KHÔNG dùng WebkitTextStroke để tránh vết cắt nét bên trong chữ */}
+        <div className="overflow-hidden px-4 py-1">
+          <motion.h1
+            initial={{ y: '105%', opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.85, delay: 0.3, ease: EASE }}
+            className="font-head text-[60px] leading-[1.18] font-black tracking-[0.02em]"
+            style={{
+              color: GOLD,
+              textShadow: '0 8px 28px rgba(4, 16, 54, 0.65), 0 2px 6px rgba(4, 16, 54, 0.55)'
+            }}
+          >
+            CHÂN THÀNH CẢM ƠN
+          </motion.h1>
+        </div>
+
+        <div className="overflow-hidden px-4 py-1">
+          <motion.h2
+            initial={{ y: '105%', opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.85, delay: 0.46, ease: EASE }}
+            className="font-head text-[54px] leading-[1.2] font-black tracking-[0.02em]"
+            style={{
+              color: GOLD,
+              textShadow: '0 8px 28px rgba(4, 16, 54, 0.65), 0 2px 6px rgba(4, 16, 54, 0.55)'
+            }}
+          >
+            QUÝ HỘI ĐỒNG ĐÃ LẮNG NGHE!
+          </motion.h2>
+        </div>
+
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.9, delay: 0.8, ease: EASE }}
-          className="mt-6 h-[3px] w-48 rounded-full"
+          transition={{ duration: 0.85, delay: 0.72, ease: EASE }}
+          className="mt-6 h-[3px] w-64 rounded-full"
           style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }}
         />
-        <motion.p {...fadeUp(1.0)} className="mt-6 font-head text-[24px] font-bold">
-          Sinh viên thực hiện: Nguyễn Hoài Anh
-        </motion.p>
+
+        {/* Thẻ tên sinh viên vát góc đồng bộ thẩm mỹ */}
+        <PolyPanel
+          {...fadeUp(0.88, 18)}
+          clip="polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%)"
+          accent={GOLD}
+          className="mt-7"
+          innerClass="px-9 py-3.5 flex items-center gap-3.5"
+        >
+          <GraduationCap className="w-6 h-6 shrink-0" style={{ color: GOLD }} />
+          <span className="font-head text-[24px] font-bold text-white">
+            Sinh viên thực hiện: <strong style={{ color: GOLD }}>Nguyễn Hoài Anh</strong>
+          </span>
+        </PolyPanel>
       </div>
     </div>
   );
@@ -1927,7 +2328,7 @@ export default function App() {
 
   const handlePrint = useCallback(() => {
     setPrintMount(true);
-    setTimeout(() => window.print(), 1800);
+    setTimeout(() => window.print(), 1200);
   }, []);
 
   useEffect(() => {
@@ -1940,7 +2341,6 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
 
-  // Co giãn sân khấu 1280x720 theo cửa sổ
   useEffect(() => {
     const el = viewportRef.current;
     if (!el) return;
@@ -1953,7 +2353,6 @@ export default function App() {
     return () => ro.disconnect();
   }, []);
 
-  // Phím tắt
   useEffect(() => {
     const onKey = (e) => {
       const k = e.key;
@@ -1974,7 +2373,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [next, prev, goTo, total, showOverview, toggleFullscreen, replayAnim]);
 
-  // Cuộn chuột
   useEffect(() => {
     const onWheel = (e) => {
       if (showOverview || wheelLockRef.current || Math.abs(e.deltaY) < 35) return;
@@ -1987,7 +2385,6 @@ export default function App() {
     return () => window.removeEventListener('wheel', onWheel);
   }, [next, prev, showOverview]);
 
-  // Tự ẩn thanh điều khiển
   useEffect(() => {
     const onMove = () => {
       setDockVisible(true);
@@ -2009,19 +2406,19 @@ export default function App() {
       case 2:
         return <Slide02 />;
       case 3:
-        return <Slide03 onJump={goTo} />;
+        return <Slide03 />;
       case 4:
         return <Slide04 />;
       case 5:
         return <Slide05 />;
       case 6:
-        return <Slide06 />;
+        return <Slide06 print={print} />;
       case 7:
         return <Slide07 print={print} />;
       case 8:
         return <Slide08 print={print} />;
       case 9:
-        return <Slide09 print={print} />;
+        return <Slide09 />;
       case 10:
         return <Slide10 />;
       case 11:
@@ -2029,9 +2426,7 @@ export default function App() {
       case 12:
         return <Slide12 />;
       case 13:
-        return <Slide13 />;
-      case 14:
-        return <Slide14 />;
+        return <Slide13 print={print} />;
       default:
         return null;
     }
@@ -2065,7 +2460,6 @@ export default function App() {
         >
           <BrandStage slide={current} />
 
-          {/* Vệt sáng quét qua khi chuyển slide */}
           <AnimatePresence>
             <motion.div
               key={`sheen-${current}-${replay}`}
@@ -2082,7 +2476,6 @@ export default function App() {
 
           <Chrome n={current} total={total} />
 
-          {/* Thanh vàng dưới (kiêm thanh tiến độ) */}
           <motion.div
             initial={false}
             animate={{ width: goldWidth(current) }}
@@ -2159,7 +2552,7 @@ export default function App() {
             >
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/15">
                 <div>
-                  <h3 className="font-head text-xl font-bold">Danh sách slide</h3>
+                  <h3 className="font-head text-xl font-bold">Danh sách 13 slide</h3>
                   <p className="text-[12px] text-white/60 mt-0.5">
                     ← / → / Space: chuyển slide • R: phát lại hiệu ứng • G: danh sách • F: toàn màn hình
                   </p>
@@ -2185,7 +2578,7 @@ export default function App() {
                       <span className="font-head font-black text-sm" style={{ color: GOLD }}>
                         {String(s.id).padStart(2, '0')}
                       </span>
-                      <span className="font-head font-semibold text-[13.5px] leading-snug">{s.short}</span>
+                      <span className="font-head font-semibold text-[14px] leading-snug">{s.short}</span>
                     </button>
                   );
                 })}
@@ -2195,7 +2588,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* BẢN IN PDF (chỉ mount khi bấm nút in) */}
+      {/* BẢN IN PDF */}
       {printMount && (
         <div className="print-only">
           {slides.map((s) => (
@@ -2218,8 +2611,8 @@ function Chrome({ n, total }) {
       <div className="absolute top-[24px] left-[40px] z-30 pointer-events-none">
         <HauiLogo />
       </div>
-      {n !== 1 && n !== 14 && (
-        <div className="absolute top-[30px] right-[34px] z-30 pointer-events-none font-head text-[14px] font-bold tracking-[0.18em] text-white/70">
+      {n !== 1 && n !== total && (
+        <div className="absolute top-[30px] right-[34px] z-30 pointer-events-none font-head text-[15px] font-bold tracking-[0.18em] text-white/75">
           <span style={{ color: GOLD }}>{String(n).padStart(2, '0')}</span> / {total}
         </div>
       )}
