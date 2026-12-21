@@ -73,6 +73,7 @@ const fadeX = (delay = 0, x = -24) => ({
 // Định dạng số kiểu Việt Nam
 const vnNum = (v) => Number(v).toLocaleString('vi-VN');
 const vnPct = (v) => `${String(v).replace('.', ',')}%`;
+const vnPct2 = (v) => `${Number(v).toFixed(2).replace('.', ',')}%`;
 
 // Cho phép **in đậm** trong chuỗi nội dung
 function Rich({ text, strongClass = 'text-[#FFC93C] font-bold' }) {
@@ -172,11 +173,17 @@ const debtGroupData = [
   { year: '2025', n3: 2149202, n4: 2824185, n5: 6361298 }
 ];
 
-// Thứ ba – tỷ lệ (%)
+// Thứ ba – tỷ lệ (%) và so sánh tỷ lệ nợ xấu với một số NHTM (%)
 const ratioData = [
   { year: '2023', qh: 8.71, xau: 3.14 },
   { year: '2024', qh: 6.82, xau: 3.51 },
   { year: '2025', qh: 5.36, xau: 2.97 }
+];
+
+const bankCompareData = [
+  { year: '2023', vib: 3.14, acb: 1.21, tcb: 1.2, vpb: 5.08 },
+  { year: '2024', vib: 3.51, acb: 1.49, tcb: 1.17, vpb: 4.22 },
+  { year: '2025', vib: 2.97, acb: 0.97, tcb: 1.13, vpb: 3.46 }
 ];
 
 // Thứ tư – bảng dự phòng
@@ -574,20 +581,20 @@ function PolyPanel({
   );
 }
 
-function FindingAside({ num, label, text, compact = false }) {
+function FindingAside({ num, label, text, compact = false, footer = null }) {
   return (
-    <div className="w-[310px] shrink-0 flex flex-col justify-center">
+    <div className="w-[310px] shrink-0 flex flex-col justify-center gap-3.5">
       <PolyPanel
         {...fadeUp(0.14, 22)}
         clip="polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 20px 100%, 0 calc(100% - 20px))"
         accent={GOLD}
-        innerClass="px-6 py-7 flex flex-col justify-center"
+        innerClass={`px-6 ${footer ? 'py-5' : 'py-7'} flex flex-col justify-center`}
       >
         <span className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#FFC93C]/70" />
         <span className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#FFC93C]/70" />
 
         <div
-          className="font-head text-[98px] leading-none font-black select-none"
+          className={`font-head ${footer ? 'text-[84px]' : 'text-[98px]'} leading-none font-black select-none`}
           style={{
             WebkitTextStroke: `2.5px ${GOLD}`,
             paintOrder: 'stroke fill',
@@ -607,8 +614,8 @@ function FindingAside({ num, label, text, compact = false }) {
           {label}
         </div>
         <p
-          className={`font-head mt-4 ${
-            compact ? 'text-[24px] leading-[1.35]' : 'text-[26.5px] leading-[1.32]'
+          className={`font-head mt-3.5 ${
+            compact ? 'text-[24px] leading-[1.35]' : 'text-[26px] leading-[1.32]'
           } font-bold text-white`}
         >
           {text}
@@ -617,10 +624,11 @@ function FindingAside({ num, label, text, compact = false }) {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
-          className="mt-5 h-[3px] w-28 origin-left rounded-full"
+          className="mt-4 h-[3px] w-28 origin-left rounded-full"
           style={{ background: `linear-gradient(90deg, ${GOLD}, transparent)` }}
         />
       </PolyPanel>
+      {footer}
     </div>
   );
 }
@@ -666,13 +674,14 @@ function PermanentGroupedBarChart({
   barWidth = 68,
   barGap = 14,
   labelFontSize = 18,
+  svgHeight = 438,
   print = false
 }) {
   const [hoverIdx, setHoverIdx] = useState(null);
   const W = 816;
-  const H = 438;
-  const top = 42;
-  const bottom = 392;
+  const H = svgHeight;
+  const top = 38;
+  const bottom = H - 44;
   const right = W - 18;
   const plotW = right - leftPad;
   const plotH = bottom - top;
@@ -1744,28 +1753,209 @@ function Slide07({ print }) {
   );
 }
 
-// --- 08. THỨ BA – TỶ LỆ NỢ QUÁ HẠN & NỢ XẤU (Số liệu hiện vĩnh viễn trên cả 6 điểm) ---
+// --- 08. THỨ BA – TỶ LỆ NỢ QUÁ HẠN & NỢ XẤU + HIỆU ỨNG LẬT 3D SO SÁNH NHTM ---
 const RATIO_SERIES = [
   { key: 'qh', name: 'Nợ quá hạn', color: CH_BLUE, labelColor: CH_BLUE },
   { key: 'xau', name: 'Nợ xấu', color: CH_ORANGE, labelColor: '#C2410C' }
 ];
 
-function Slide08({ print }) {
+const BANK_COMPARE_SERIES = [
+  {
+    key: 'vib',
+    name: 'VIB',
+    color: '#2F7DE1',
+    topColor: '#5BA3FA',
+    format: vnPct2,
+    labelColor: '#0E2A63'
+  },
+  {
+    key: 'acb',
+    name: 'ACB',
+    color: '#4BBF86',
+    topColor: '#6EDAA4',
+    format: vnPct2,
+    labelColor: '#14532D'
+  },
+  {
+    key: 'tcb',
+    name: 'Techcombank',
+    color: '#EC8255',
+    topColor: '#FAA37D',
+    format: vnPct2,
+    labelColor: '#9A3412'
+  },
+  {
+    key: 'vpb',
+    name: 'VPBank',
+    color: '#F2C94C',
+    topColor: '#FDE073',
+    format: vnPct2,
+    labelColor: '#92400E'
+  }
+];
+
+function Slide08RatioFace({ onToggleFlip, isPrint = false }) {
+  return (
+    <div
+      onClick={!isPrint ? onToggleFlip : undefined}
+      className={`w-full h-full relative rounded-2xl bg-white shadow-[0_26px_64px_rgba(3,14,48,0.48)] ring-1 ring-white/50 overflow-hidden px-7 pt-5 pb-3 flex flex-col ${
+        !isPrint ? 'cursor-pointer' : ''
+      }`}
+    >
+      <div
+        className="absolute top-0 left-0 right-0 h-[6px]"
+        style={{ background: `linear-gradient(90deg, ${CH_NAVY}, ${CH_BLUE} 55%, ${GOLD})` }}
+      />
+      <div className="flex items-center justify-between mb-1">
+        <div className="flex gap-7">
+          <LegendChip color={CH_BLUE} label="Nợ quá hạn" line />
+          <LegendChip color={CH_ORANGE} label="Nợ xấu" line />
+        </div>
+        <span className="text-[16px] text-slate-700 font-bold">Đơn vị: %</span>
+      </div>
+      <PermanentLineChart data={ratioData} series={RATIO_SERIES} print={isPrint} />
+    </div>
+  );
+}
+
+function Slide08CompareFace({ flipped, onToggleFlip, isPrint = false }) {
+  return (
+    <div
+      onClick={!isPrint ? onToggleFlip : undefined}
+      className={`w-full h-full relative rounded-2xl bg-white shadow-[0_26px_64px_rgba(3,14,48,0.48)] ring-1 ring-white/50 overflow-hidden px-7 pt-4 pb-2.5 flex flex-col ${
+        !isPrint ? 'cursor-pointer' : ''
+      }`}
+    >
+      <div
+        className="absolute top-0 left-0 right-0 h-[6px]"
+        style={{ background: `linear-gradient(90deg, ${GOLD}, ${CH_BLUE} 50%, #4BBF86)` }}
+      />
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="font-head text-[18px] font-extrabold text-[#0E2A63] leading-snug">
+          So sánh tỷ lệ nợ xấu của VIB với một số ngân hàng TMCP giai đoạn 2023–2025
+        </h3>
+      </div>
+
+      <div className="flex items-center justify-between mt-1.5 mb-0.5">
+        <div className="flex items-center gap-6">
+          {BANK_COMPARE_SERIES.map((b) => (
+            <LegendChip key={b.key} color={b.color} label={b.name} />
+          ))}
+        </div>
+        <span className="text-[15.5px] text-slate-700 font-bold">Đơn vị: %</span>
+      </div>
+
+      <PermanentGroupedBarChart
+        key={isPrint ? 'cmp-print' : flipped ? 'cmp-active' : 'cmp-idle'}
+        data={bankCompareData}
+        series={BANK_COMPARE_SERIES}
+        yMax={6}
+        yTicks={[0, 2, 4, 6]}
+        yFormat={(v) => `${v}%`}
+        leftPad={52}
+        barWidth={45}
+        barGap={11}
+        labelFontSize={15}
+        svgHeight={398}
+        print={isPrint}
+      />
+    </div>
+  );
+}
+
+function Slide08({ flipped = false, onToggleFlip, print = false, printFace = 0 }) {
+  const flipControl = !print ? (
+    <PolyPanel
+      {...fadeUp(0.32, 16)}
+      clip="polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 14px 100%, 0 calc(100% - 14px))"
+      accent={GOLD}
+      innerClass="p-2"
+    >
+      <div className="grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          onClick={() => flipped && onToggleFlip?.()}
+          className={`px-2.5 py-2.5 rounded-lg font-head text-[14px] font-extrabold transition-all cursor-pointer ${
+            !flipped
+              ? 'bg-[#FFC93C] text-[#0E2A63] shadow-md'
+              : 'bg-white/[0.07] text-white/80 hover:bg-white/[0.14]'
+          }`}
+        >
+          1. Tỷ lệ tại VIB
+        </button>
+        <button
+          type="button"
+          onClick={() => !flipped && onToggleFlip?.()}
+          className={`px-2.5 py-2.5 rounded-lg font-head text-[14px] font-extrabold transition-all cursor-pointer ${
+            flipped
+              ? 'bg-[#FFC93C] text-[#0E2A63] shadow-md'
+              : 'bg-white/[0.07] text-white/80 hover:bg-white/[0.14]'
+          }`}
+        >
+          2. So sánh NHTM
+        </button>
+      </div>
+    </PolyPanel>
+  ) : null;
+
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Nội dung và kết quả nghiên cứu</SlideTitle>
       <Content className="flex gap-7">
-        <FindingAside num="03" label="Thứ ba" text="Tỷ lệ nợ quá hạn và nợ xấu vẫn đáng chú ý" />
-        <WhiteCard className="flex-1 px-7 pt-5 pb-3 flex flex-col">
-          <div className="flex items-center justify-between mb-1">
-            <div className="flex gap-7">
-              <LegendChip color={CH_BLUE} label="Nợ quá hạn" line />
-              <LegendChip color={CH_ORANGE} label="Nợ xấu" line />
-            </div>
-            <span className="text-[16px] text-slate-700 font-bold">Đơn vị: %</span>
+        <FindingAside
+          num="03"
+          label="Thứ ba"
+          text="Tỷ lệ nợ quá hạn và nợ xấu vẫn đáng chú ý"
+          footer={flipControl}
+        />
+
+        {print ? (
+          <div className="flex-1 h-full">
+            {printFace === 1 ? <Slide08CompareFace flipped isPrint /> : <Slide08RatioFace isPrint />}
           </div>
-          <PermanentLineChart data={ratioData} series={RATIO_SERIES} print={print} />
-        </WhiteCard>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.18, ease: EASE }}
+            className="flex-1 h-full relative"
+            style={{ perspective: '1600px' }}
+          >
+            <motion.div
+              initial={false}
+              animate={{ rotateY: flipped ? 180 : 0 }}
+              transition={{ type: 'spring', stiffness: 115, damping: 17, mass: 0.9 }}
+              className="w-full h-full relative"
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              {/* Mặt trước: Tỷ lệ nợ quá hạn & nợ xấu VIB */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'rotateY(0deg) translateZ(2px)',
+                  pointerEvents: flipped ? 'none' : 'auto'
+                }}
+              >
+                <Slide08RatioFace onToggleFlip={onToggleFlip} />
+              </div>
+
+              {/* Mặt sau: So sánh tỷ lệ nợ xấu của VIB với các NHTM */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'rotateY(180deg) translateZ(2px)',
+                  pointerEvents: flipped ? 'auto' : 'none'
+                }}
+              >
+                <Slide08CompareFace flipped={flipped} onToggleFlip={onToggleFlip} />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
       </Content>
     </div>
   );
@@ -2303,6 +2493,7 @@ export default function App() {
     const h = parseInt(window.location.hash.replace('#', ''), 10);
     return Number.isFinite(h) && h >= 1 && h <= slides.length ? h : 1;
   });
+  const [slide8Flipped, setSlide8Flipped] = useState(false);
   const [replay, setReplay] = useState(0);
   const [showOverview, setShowOverview] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -2316,9 +2507,31 @@ export default function App() {
 
   const total = slides.length;
 
-  const goTo = useCallback((t) => setCurrent(Math.max(1, Math.min(total, t))), [total]);
-  const next = useCallback(() => setCurrent((c) => Math.min(total, c + 1)), [total]);
-  const prev = useCallback(() => setCurrent((c) => Math.max(1, c - 1)), []);
+  const goTo = useCallback(
+    (t) => {
+      setSlide8Flipped(false);
+      setCurrent(Math.max(1, Math.min(total, t)));
+    },
+    [total]
+  );
+  const next = useCallback(() => {
+    if (current === 8 && !slide8Flipped) {
+      setSlide8Flipped(true);
+      return;
+    }
+    setSlide8Flipped(false);
+    setCurrent((c) => Math.min(total, c + 1));
+  }, [current, slide8Flipped, total]);
+  const prev = useCallback(() => {
+    if (current === 8 && slide8Flipped) {
+      setSlide8Flipped(false);
+      return;
+    }
+    const prevSlide = Math.max(1, current - 1);
+    setSlide8Flipped(prevSlide === 8);
+    setCurrent(prevSlide);
+  }, [current, slide8Flipped]);
+  const toggleSlide8Flip = useCallback(() => setSlide8Flipped((f) => !f), []);
   const replayAnim = useCallback(() => setReplay((r) => r + 1), []);
 
   const toggleFullscreen = useCallback(() => {
@@ -2367,11 +2580,12 @@ export default function App() {
       else if (k.toLowerCase() === 'f') toggleFullscreen();
       else if (k.toLowerCase() === 'g') setShowOverview((v) => !v);
       else if (k.toLowerCase() === 'r') replayAnim();
+      else if (k.toLowerCase() === 'l' && current === 8) toggleSlide8Flip();
       else if (k === 'Escape') setShowOverview(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev, goTo, total, showOverview, toggleFullscreen, replayAnim]);
+  }, [next, prev, goTo, total, showOverview, toggleFullscreen, replayAnim, current, toggleSlide8Flip]);
 
   useEffect(() => {
     const onWheel = (e) => {
@@ -2399,7 +2613,7 @@ export default function App() {
     };
   }, []);
 
-  const renderSlide = (n, print = false) => {
+  const renderSlide = (n, print = false, printFace = 0) => {
     switch (n) {
       case 1:
         return <Slide01 />;
@@ -2416,7 +2630,14 @@ export default function App() {
       case 7:
         return <Slide07 print={print} />;
       case 8:
-        return <Slide08 print={print} />;
+        return (
+          <Slide08
+            flipped={slide8Flipped}
+            onToggleFlip={toggleSlide8Flip}
+            print={print}
+            printFace={printFace}
+          />
+        );
       case 9:
         return <Slide09 />;
       case 10:
@@ -2588,15 +2809,22 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* BẢN IN PDF */}
+      {/* BẢN IN PDF (in đủ cả 2 mặt của Slide 08) */}
       {printMount && (
         <div className="print-only">
-          {slides.map((s) => (
-            <div key={s.id} className="print-page">
-              <BrandStage slide={s.id} animateBg={false} />
-              <Chrome n={s.id} total={total} />
-              <div className="absolute left-0 bottom-0 h-[12px] z-30" style={{ width: goldWidth(s.id), background: GOLD }} />
-              <div className="absolute inset-0 z-20">{renderSlide(s.id, true)}</div>
+          {slides.flatMap((s) =>
+            s.id === 8
+              ? [
+                  { id: 8, key: '8-a', face: 0 },
+                  { id: 8, key: '8-b', face: 1 }
+                ]
+              : [{ id: s.id, key: String(s.id), face: 0 }]
+          ).map((item) => (
+            <div key={item.key} className="print-page">
+              <BrandStage slide={item.id} animateBg={false} />
+              <Chrome n={item.id} total={total} />
+              <div className="absolute left-0 bottom-0 h-[12px] z-30" style={{ width: goldWidth(item.id), background: GOLD }} />
+              <div className="absolute inset-0 z-20">{renderSlide(item.id, true, item.face)}</div>
             </div>
           ))}
         </div>
