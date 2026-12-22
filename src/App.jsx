@@ -52,16 +52,17 @@ const CH_BLUE = '#0A72BA';
 const CH_ORANGE = '#F39C1F';
 const CH_NAVY = '#0B3A63';
 
-const MORPH = { duration: 0.95, ease: [0.65, 0, 0.35, 1] };
+const MORPH = { duration: 1.35, ease: [0.22, 1, 0.36, 1] };
 const EASE = [0.22, 1, 0.36, 1];
+const FLIP_SPRING = { type: 'spring', stiffness: 70, damping: 16, mass: 1.05 };
 
 const BACKDROP =
   'https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=1800&q=80';
 
-// Hiệu ứng chuyển slide chồng lớp theo hướng (không dùng mode="wait" để tránh khựng)
+// Hiệu ứng chuyển slide chồng lớp êm và chậm rãi hơn
 const slideVariants = {
   enter: (dir) => ({
-    x: dir > 0 ? 72 : -72,
+    x: dir > 0 ? 64 : -64,
     opacity: 0,
     scale: 0.985
   }),
@@ -70,19 +71,19 @@ const slideVariants = {
     opacity: 1,
     scale: 1,
     transition: {
-      x: { duration: 0.48, ease: EASE },
-      scale: { duration: 0.48, ease: EASE },
-      opacity: { duration: 0.32, ease: 'easeOut' }
+      x: { duration: 0.85, ease: EASE },
+      scale: { duration: 0.85, ease: EASE },
+      opacity: { duration: 0.65, ease: 'easeOut' }
     }
   },
   exit: (dir) => ({
-    x: dir > 0 ? -54 : 54,
+    x: dir > 0 ? -48 : 48,
     opacity: 0,
     scale: 0.99,
     transition: {
-      x: { duration: 0.34, ease: [0.4, 0, 1, 1] },
-      scale: { duration: 0.34, ease: [0.4, 0, 1, 1] },
-      opacity: { duration: 0.24, ease: 'easeIn' }
+      x: { duration: 0.55, ease: [0.4, 0, 0.6, 1] },
+      scale: { duration: 0.55, ease: [0.4, 0, 0.6, 1] },
+      opacity: { duration: 0.42, ease: 'easeIn' }
     }
   })
 };
@@ -90,13 +91,13 @@ const slideVariants = {
 const fadeUp = (delay = 0, y = 18) => ({
   initial: { opacity: 0, y },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.65, delay, ease: EASE }
+  transition: { duration: 0.95, delay, ease: EASE }
 });
 
 const fadeX = (delay = 0, x = -24) => ({
   initial: { opacity: 0, x },
   animate: { opacity: 1, x: 0 },
-  transition: { duration: 0.65, delay, ease: EASE }
+  transition: { duration: 0.95, delay, ease: EASE }
 });
 
 // Định dạng số kiểu Việt Nam
@@ -418,7 +419,7 @@ function HauiRing({ preset }) {
 
       <motion.div
         animate={{ rotate: 360 }}
-        transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+        transition={{ duration: 95, repeat: Infinity, ease: 'linear' }}
         className="absolute"
         style={{ width: 760, height: 760, marginLeft: -380, marginTop: -380, willChange: 'transform' }}
       >
@@ -484,7 +485,7 @@ function BrandStage({ slide, animateBg = true }) {
           e.currentTarget.style.display = 'none';
         }}
         animate={animateBg ? { scale: [1.04, 1.1, 1.04], x: [0, -18, 0] } : undefined}
-        transition={{ duration: 30, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 36, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute inset-0 w-full h-full object-cover"
         style={{
           opacity: 0.2,
@@ -533,7 +534,7 @@ function HauiLogo() {
 function InstitutionHeader() {
   return (
     <motion.div
-      {...fadeUp(0.08, -14)}
+      {...fadeUp(0.14, -14)}
       className="absolute top-[32px] left-0 right-0 text-center font-head text-white text-[28px] font-medium leading-[1.4] tracking-wide"
     >
       <div>BỘ CÔNG THƯƠNG</div>
@@ -549,12 +550,12 @@ function SlideTitle({ children }) {
       <motion.div
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
-        transition={{ duration: 0.5, delay: 0.04, ease: EASE }}
+        transition={{ duration: 0.85, delay: 0.1, ease: EASE }}
         className="w-[6px] rounded-full origin-top shrink-0"
         style={{ background: `linear-gradient(${GOLD}, ${GOLD_DEEP})` }}
       />
       <motion.h2
-        {...fadeX(0.08)}
+        {...fadeX(0.18)}
         className={`font-head ${
           isLong ? 'text-[29px]' : 'text-[34px]'
         } leading-[1.2] font-bold text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.28)]`}
@@ -637,7 +638,7 @@ function FindingAside({ num, label, text, compact = false, footer = null }) {
   return (
     <div className="w-[310px] shrink-0 flex flex-col justify-center gap-3">
       <PolyPanel
-        {...fadeUp(0.12, 18)}
+        {...fadeUp(0.2, 20)}
         clip="polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 20px 100%, 0 calc(100% - 20px))"
         accent={GOLD}
         innerClass={`px-6 ${footer ? 'py-4' : 'py-7'} flex flex-col justify-center`}
@@ -677,7 +678,7 @@ function FindingAside({ num, label, text, compact = false, footer = null }) {
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
+          transition={{ duration: 0.95, delay: 0.48, ease: EASE }}
           className="mt-3.5 h-[3px] w-28 origin-left rounded-full"
           style={{ background: `linear-gradient(90deg, ${GOLD}, transparent)` }}
         />
@@ -687,12 +688,12 @@ function FindingAside({ num, label, text, compact = false, footer = null }) {
   );
 }
 
-function WhiteCard({ children, className = '', delay = 0.14 }) {
+function WhiteCard({ children, className = '', delay = 0.24 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 22, scale: 0.985 }}
+      initial={{ opacity: 0, y: 24, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.65, delay, ease: EASE }}
+      transition={{ duration: 0.95, delay, ease: EASE }}
       className={`relative rounded-2xl bg-white shadow-[0_26px_64px_rgba(3,14,48,0.48)] ring-1 ring-white/50 overflow-hidden ${className}`}
     >
       <div
@@ -837,8 +838,8 @@ function PermanentGroupedBarChart({
                     initial={print ? false : { scaleY: 0 }}
                     animate={{ scaleY: 1 }}
                     transition={{
-                      duration: 0.75,
-                      delay: 0.14 + gi * 0.08 + si * 0.09,
+                      duration: 1.15,
+                      delay: 0.28 + gi * 0.12 + si * 0.12,
                       ease: EASE
                     }}
                     style={{ transformOrigin: `${bx + barWidth / 2}px ${bottom}px` }}
@@ -1018,7 +1019,7 @@ function PermanentLineChart({
               className="pointer-events-none"
               initial={print ? false : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
-              transition={{ duration: 0.95, delay: 0.16 + si * 0.18, ease: EASE }}
+              transition={{ duration: 1.45, delay: 0.28 + si * 0.24, ease: EASE }}
             />
           );
         })}
@@ -1144,7 +1145,7 @@ function ConfettiCelebration({ burstTrigger }) {
 
   useEffect(() => {
     spawnCannonBurst(45, 1235, 80);
-    const t2 = setTimeout(() => spawnCannonBurst(230, 1050, 55), 700);
+    const t2 = setTimeout(() => spawnCannonBurst(230, 1050, 55), 850);
     return () => clearTimeout(t2);
   }, [burstTrigger, spawnCannonBurst]);
 
@@ -1244,7 +1245,7 @@ function Slide01() {
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
-          transition={{ duration: 0.75, delay: 0.18, ease: EASE }}
+          transition={{ duration: 1.05, delay: 0.28, ease: EASE }}
           className="w-[7px] rounded-full origin-top"
           style={{ background: GOLD }}
         />
@@ -1253,7 +1254,7 @@ function Slide01() {
             <motion.h1
               initial={{ y: '105%' }}
               animate={{ y: 0 }}
-              transition={{ duration: 0.8, delay: 0.32, ease: EASE }}
+              transition={{ duration: 1.1, delay: 0.46, ease: EASE }}
               className="font-head text-[56px] leading-[1.15] font-bold tracking-[0.01em] drop-shadow-[0_6px_24px_rgba(0,0,0,0.3)]"
               style={{ color: GOLD }}
             >
@@ -1264,7 +1265,7 @@ function Slide01() {
             <motion.p
               initial={{ y: '105%' }}
               animate={{ y: 0 }}
-              transition={{ duration: 0.8, delay: 0.48, ease: EASE }}
+              transition={{ duration: 1.1, delay: 0.68, ease: EASE }}
               className="font-head text-[43px] leading-[1.2] font-normal tracking-[0.01em]"
             >
               NGÀNH TÀI CHÍNH - NGÂN HÀNG
@@ -1273,7 +1274,7 @@ function Slide01() {
         </div>
       </div>
       <motion.p
-        {...fadeUp(0.75)}
+        {...fadeUp(1.05)}
         className="absolute right-[88px] top-[438px] font-head italic text-[26px] font-medium text-white/95"
       >
         Hà Nội, ngày 23 tháng 12 năm 2026
@@ -1288,7 +1289,7 @@ function Slide02() {
     <div className="w-full h-full relative text-white">
       <div className="absolute left-[74px] top-[106px] w-[940px]">
         <motion.div
-          {...fadeUp(0.08)}
+          {...fadeUp(0.14)}
           className="inline-flex items-center gap-2.5 pl-4 pr-6 py-1.5 text-[16px] font-extrabold tracking-[0.22em] uppercase shadow-lg"
           style={{
             background: `linear-gradient(90deg, ${GOLD}, ${GOLD_DEEP})`,
@@ -1303,12 +1304,12 @@ function Slide02() {
           <motion.div
             initial={{ scaleY: 0 }}
             animate={{ scaleY: 1 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: EASE }}
+            transition={{ duration: 0.95, delay: 0.25, ease: EASE }}
             className="w-[7px] rounded-full origin-top shrink-0"
             style={{ background: GOLD }}
           />
           <motion.h1
-            {...fadeX(0.22, -30)}
+            {...fadeX(0.34, -30)}
             className="font-head text-[43px] leading-[1.22] font-bold uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.34)]"
             style={{ color: GOLD }}
           >
@@ -1323,7 +1324,7 @@ function Slide02() {
           return (
             <PolyPanel
               key={it.label}
-              {...fadeUp(0.32 + i * 0.08, 20)}
+              {...fadeUp(0.48 + i * 0.12, 20)}
               clip="polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 16px 100%, 0 calc(100% - 16px))"
               accent={GOLD}
               innerClass="px-5 py-4 flex items-center gap-4"
@@ -1382,7 +1383,7 @@ function Slide03() {
             return (
               <PolyPanel
                 key={i}
-                {...fadeUp(0.14 + i * 0.09, 20)}
+                {...fadeUp(0.24 + i * 0.14, 22)}
                 clip={quadrantClips[i]}
                 accent={accent}
                 glowPos={glowPositions[i]}
@@ -1435,12 +1436,12 @@ function Slide03() {
         <motion.div
           initial={{ opacity: 0, scale: 0.4, rotate: -60 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 0.75, delay: 0.42, ease: EASE }}
+          transition={{ duration: 1.05, delay: 0.65, ease: EASE }}
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center"
         >
           <motion.div
             animate={{ rotate: 360 }}
-            transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+            transition={{ duration: 34, repeat: Infinity, ease: 'linear' }}
             className="absolute w-[88px] h-[88px] rounded-full border border-dashed border-[#FFC93C]/70"
           />
           <div
@@ -1490,7 +1491,7 @@ function Slide04() {
         <div className="grid grid-cols-[1.04fr_0.96fr] gap-6 flex-1 min-h-0">
           {/* TRÁI: Mục tiêu nghiên cứu */}
           <div className="flex flex-col">
-            <motion.div {...fadeX(0.1, -20)}>
+            <motion.div {...fadeX(0.18, -20)}>
               <SectionRibbon icon={Target} title="Mục tiêu nghiên cứu" color={GOLD} />
             </motion.div>
 
@@ -1498,7 +1499,7 @@ function Slide04() {
               <motion.div
                 initial={{ scaleY: 0 }}
                 animate={{ scaleY: 1 }}
-                transition={{ duration: 0.75, delay: 0.2, ease: EASE }}
+                transition={{ duration: 1.05, delay: 0.3, ease: EASE }}
                 className="absolute left-[22px] top-6 bottom-6 w-[2.5px] origin-top"
                 style={{ background: `linear-gradient(180deg, ${GOLD}, rgba(255,201,60,0.2))` }}
               />
@@ -1506,7 +1507,7 @@ function Slide04() {
               {research.objectives.map((o, i) => (
                 <motion.div
                   key={i}
-                  {...fadeX(0.2 + i * 0.09, -24)}
+                  {...fadeX(0.32 + i * 0.14, -24)}
                   className="relative flex items-center gap-3.5"
                 >
                   <div className="relative z-10 -ml-[18px]">
@@ -1532,13 +1533,13 @@ function Slide04() {
 
           {/* PHẢI: Phương pháp nghiên cứu */}
           <div className="flex flex-col">
-            <motion.div {...fadeX(0.14, 20)}>
+            <motion.div {...fadeX(0.24, 20)}>
               <SectionRibbon icon={FlaskConical} title="Phương pháp nghiên cứu" color="#7CC4FF" />
             </motion.div>
 
             <div className="flex-1 flex flex-col justify-between mt-2.5">
               <PolyPanel
-                {...fadeUp(0.22, 16)}
+                {...fadeUp(0.34, 16)}
                 clip="polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 14px 100%, 0 calc(100% - 14px))"
                 accent="#7CC4FF"
                 innerClass="px-4 py-3 flex items-start gap-3.5"
@@ -1552,7 +1553,7 @@ function Slide04() {
               </PolyPanel>
 
               <motion.p
-                {...fadeUp(0.32, 10)}
+                {...fadeUp(0.46, 10)}
                 className="text-[17px] font-semibold text-sky-100 pl-1"
               >
                 {research.methodsIntro}
@@ -1562,7 +1563,7 @@ function Slide04() {
                 {research.methods.map((m, i) => (
                   <PolyPanel
                     key={m}
-                    {...fadeX(0.36 + i * 0.08, 24)}
+                    {...fadeX(0.54 + i * 0.12, 24)}
                     style={{ marginLeft: i * 14 }}
                     clip="polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%)"
                     accent="#7CC4FF"
@@ -1586,7 +1587,7 @@ function Slide04() {
         {/* TẦNG DƯỚI: Phạm vi nghiên cứu + Đối tượng nghiên cứu */}
         <div className="grid grid-cols-[1.35fr_0.85fr] gap-6 h-[116px] shrink-0">
           <PolyPanel
-            {...fadeUp(0.46, 18)}
+            {...fadeUp(0.68, 18)}
             clip="polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)"
             accent="#FFB4A2"
             innerClass="flex items-stretch h-full"
@@ -1629,7 +1630,7 @@ function Slide04() {
           </PolyPanel>
 
           <PolyPanel
-            {...fadeUp(0.54, 18)}
+            {...fadeUp(0.78, 18)}
             clip="polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px))"
             accent="#5EEAD4"
             glowPos="100% 50%"
@@ -1664,7 +1665,7 @@ function Slide05() {
       <motion.div
         initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
+        transition={{ duration: 1.05, delay: 0.38, ease: EASE }}
         className="absolute flex flex-col items-center justify-center text-center"
         style={{ left: 240 - 155, top: 400 - 105, width: 310, height: 210 }}
       >
@@ -1680,7 +1681,7 @@ function Slide05() {
         {chapters.map((c, i) => (
           <motion.div
             key={c.num}
-            {...fadeX(0.2 + i * 0.12, 40)}
+            {...fadeX(0.32 + i * 0.18, 40)}
             style={{ marginLeft: stepMargins[i] }}
             className="relative flex items-center"
           >
@@ -1732,7 +1733,7 @@ function Slide05() {
   );
 }
 
-// --- 06. KẾT QUẢ HOẠT ĐỘNG KINH DOANH (Bố cục 1: Thanh ngang trên + Biểu đồ lật 3D toàn chiều rộng) ---
+// --- 06. KẾT QUẢ HOẠT ĐỘNG KINH DOANH (Bố cục 1: Thanh ngang trên đầy đủ chữ + Biểu đồ lật 3D toàn chiều rộng) ---
 const BUSINESS_BAR_SERIES = [
   {
     key: 'nii',
@@ -1772,7 +1773,7 @@ const BUSINESS_RATIO_SERIES = [
 function FlipTabSwitch({ flipped, onToggleFlip, tab1, tab2 }) {
   return (
     <PolyPanel
-      {...fadeUp(0.24, 14)}
+      {...fadeUp(0.36, 14)}
       clip="polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 14px 100%, 0 calc(100% - 14px))"
       accent={GOLD}
       innerClass="p-2"
@@ -1883,17 +1884,17 @@ function SlideBusinessResult({ flipped = false, onToggleFlip, print = false, pri
     <div className="w-full h-full relative text-white">
       <SlideTitle>Kết quả hoạt động kinh doanh của VIB (2023 – 2025)</SlideTitle>
       <Content className="flex flex-col gap-3.5">
-        {/* Thanh tóm tắt & nút lật 2 mặt nằm ngang */}
+        {/* Thanh tóm tắt & nút lật 2 mặt nằm ngang – bỏ truncate để hiển thị đủ toàn bộ chữ */}
         <PolyPanel
-          {...fadeUp(0.1, 14)}
+          {...fadeUp(0.18, 16)}
           clip="polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 14px 100%, 0 calc(100% - 14px))"
           accent={GOLD}
           className="shrink-0"
-          innerClass="px-5 py-2.5 flex items-center justify-between gap-6"
+          innerClass="px-5 py-2.5 flex items-center justify-between gap-4"
         >
-          <div className="flex items-center gap-4 min-w-0">
+          <div className="flex items-center gap-3.5 flex-1 min-w-0">
             <span
-              className="px-3.5 py-1 font-head text-[15px] font-black tracking-[0.14em] uppercase shrink-0"
+              className="px-3 py-1 font-head text-[13.5px] font-black tracking-[0.12em] uppercase shrink-0"
               style={{
                 background: GOLD,
                 color: NAVY_TEXT,
@@ -1902,10 +1903,10 @@ function SlideBusinessResult({ flipped = false, onToggleFlip, print = false, pri
             >
               VIB • 2023–2025
             </span>
-            <p className="font-head text-[18px] font-bold text-white truncate">
+            <p className="font-head text-[16px] leading-[1.35] font-bold text-white">
               {flipped
                 ? 'Hiệu quả sinh lời (ROA, ROE, NIM) có xu hướng thu hẹp dần qua 3 năm'
-                : 'Thu nhập lãi thuần và lợi nhuận sau thuế chịu áp lực trong khi chi phí tăng'}
+                : 'Thu nhập lãi thuần và lợi nhuận sau thuế giảm trong khi chi phí hoạt động tăng'}
             </p>
           </div>
 
@@ -1914,7 +1915,7 @@ function SlideBusinessResult({ flipped = false, onToggleFlip, print = false, pri
               <button
                 type="button"
                 onClick={() => flipped && onToggleFlip?.()}
-                className={`px-4 py-1.5 rounded-lg font-head text-[14px] font-extrabold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-lg font-head text-[13.5px] font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                   !flipped
                     ? 'bg-[#FFC93C] text-[#0E2A63] shadow-md'
                     : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -1925,7 +1926,7 @@ function SlideBusinessResult({ flipped = false, onToggleFlip, print = false, pri
               <button
                 type="button"
                 onClick={() => !flipped && onToggleFlip?.()}
-                className={`px-4 py-1.5 rounded-lg font-head text-[14px] font-extrabold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-lg font-head text-[13.5px] font-extrabold transition-all cursor-pointer whitespace-nowrap ${
                   flipped
                     ? 'bg-[#FFC93C] text-[#0E2A63] shadow-md'
                     : 'bg-white/10 text-white/80 hover:bg-white/20'
@@ -1948,16 +1949,16 @@ function SlideBusinessResult({ flipped = false, onToggleFlip, print = false, pri
           </div>
         ) : (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
+            transition={{ duration: 0.9, delay: 0.24, ease: EASE }}
             className="flex-1 min-h-0 relative"
             style={{ perspective: '1600px' }}
           >
             <motion.div
               initial={false}
               animate={{ rotateY: flipped ? 180 : 0 }}
-              transition={{ type: 'spring', stiffness: 115, damping: 17, mass: 0.9 }}
+              transition={FLIP_SPRING}
               className="w-full h-full relative"
               style={{ transformStyle: 'preserve-3d' }}
             >
@@ -2004,7 +2005,7 @@ function Slide06({ print }) {
       <SlideTitle>Thực trạng 01: Cơ cấu danh mục tín dụng</SlideTitle>
       <Content className="flex gap-6">
         {/* Biểu đồ nằm lớn bên trái */}
-        <WhiteCard className="flex-1 px-7 pt-5 pb-3 flex flex-col" delay={0.12}>
+        <WhiteCard className="flex-1 px-7 pt-5 pb-3 flex flex-col" delay={0.2}>
           <div className="flex items-center justify-between mb-1">
             <div className="flex gap-7">
               <LegendChip color={CH_BLUE} label="Cá nhân và hộ kinh doanh" />
@@ -2028,7 +2029,7 @@ function Slide06({ print }) {
         {/* Nhận định + 2 chỉ số KPI nổi bật bên phải */}
         <div className="w-[330px] shrink-0 flex flex-col justify-between gap-3.5">
           <PolyPanel
-            {...fadeX(0.14, 22)}
+            {...fadeX(0.24, 22)}
             clip="polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px)"
             accent={GOLD}
             innerClass="px-6 py-5"
@@ -2048,7 +2049,7 @@ function Slide06({ print }) {
           </PolyPanel>
 
           <PolyPanel
-            {...fadeUp(0.22, 16)}
+            {...fadeUp(0.38, 16)}
             accent="#7CC4FF"
             innerClass="px-5 py-4 flex flex-col gap-1"
           >
@@ -2062,7 +2063,7 @@ function Slide06({ print }) {
           </PolyPanel>
 
           <PolyPanel
-            {...fadeUp(0.3, 16)}
+            {...fadeUp(0.5, 16)}
             accent="#FFB547"
             innerClass="px-5 py-4 flex flex-col gap-1"
           >
@@ -2119,7 +2120,7 @@ function Slide07({ print }) {
         {/* Tầng trên bất đối xứng: Nhận định trái + Thẻ cảnh báo Nợ nhóm 5 phải */}
         <div className="grid grid-cols-[1.35fr_0.65fr] gap-4 shrink-0">
           <PolyPanel
-            {...fadeX(0.1, -18)}
+            {...fadeX(0.18, -18)}
             accent={GOLD}
             innerClass="px-6 py-3 flex items-center gap-4"
           >
@@ -2132,13 +2133,13 @@ function Slide07({ print }) {
             <div>
               <div className="text-[13px] font-black uppercase tracking-[0.16em] text-[#FFC93C]">Thứ hai</div>
               <p className="font-head text-[21.5px] font-bold text-white leading-snug">
-                Nợ nhóm 5 (có khả năng mất vốn) tăng mạnh so với năm 2023
+                Nợ nhóm 5 chiếm hơn 56% tổng nợ xấu (2025)
               </p>
             </div>
           </PolyPanel>
 
           <PolyPanel
-            {...fadeX(0.16, 18)}
+            {...fadeX(0.28, 18)}
             accent="#FF8A5B"
             fill="linear-gradient(135deg, rgba(68, 18, 44, 0.94) 0%, rgba(16, 36, 88, 0.88) 100%)"
             innerClass="px-5 py-3 flex items-center justify-between gap-3"
@@ -2158,7 +2159,7 @@ function Slide07({ print }) {
         </div>
 
         {/* Biểu đồ rộng toàn khung phía dưới */}
-        <WhiteCard className="flex-1 min-h-0 px-8 pt-4 pb-2 flex flex-col" delay={0.14}>
+        <WhiteCard className="flex-1 min-h-0 px-8 pt-4 pb-2 flex flex-col" delay={0.26}>
           <div className="flex items-center justify-between mb-1">
             <div className="flex gap-7">
               <LegendChip color={CH_BLUE} label="Nhóm 3" />
@@ -2187,7 +2188,6 @@ function Slide07({ print }) {
   );
 }
 
-// --- 09. THỨ BA – TỶ LỆ NỢ QUÁ HẠN & NỢ XẤU (Bố cục 4: Sidebar KPI trái + Thẻ lật 3D so sánh NHTM phải) ---
 const RATIO_SERIES = [
   { key: 'qh', name: 'Nợ quá hạn', color: CH_BLUE, labelColor: CH_BLUE },
   { key: 'xau', name: 'Nợ xấu', color: CH_ORANGE, labelColor: '#C2410C' }
@@ -2297,19 +2297,24 @@ function Slide08CompareFace({ flipped, onToggleFlip, isPrint = false }) {
   );
 }
 
+// --- 09. THỨ BA – TỶ LỆ NỢ QUÁ HẠN & NỢ XẤU (Slide 9 trong trình chiếu) ---
 function Slide08({ flipped = false, onToggleFlip, print = false, printFace = 0 }) {
   const flipControl = (
     <div className="flex flex-col gap-2.5">
-      <div className="grid grid-cols-2 gap-2.5">
-        <PolyPanel {...fadeUp(0.18, 12)} accent="#7CC4FF" innerClass="px-3 py-2.5 text-center">
-          <div className="text-[12px] font-bold text-sky-200 uppercase">Nợ quá hạn 2025</div>
-          <div className="font-head text-[24px] font-black text-white leading-tight mt-0.5">5,36%</div>
-        </PolyPanel>
-        <PolyPanel {...fadeUp(0.22, 12)} accent="#FFB547" innerClass="px-3 py-2.5 text-center">
-          <div className="text-[12px] font-bold text-amber-200 uppercase">Nợ xấu 2025</div>
-          <div className="font-head text-[24px] font-black text-[#FFC93C] leading-tight mt-0.5">2,97%</div>
-        </PolyPanel>
-      </div>
+      <PolyPanel
+        {...fadeUp(0.28, 14)}
+        clip="polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 14px 100%, 0 calc(100% - 14px))"
+        accent="#FFB547"
+        innerClass="px-5 py-3.5"
+      >
+        <p className="font-head text-[16.5px] leading-[1.45] font-semibold text-white">
+          Dư nợ xấu chỉ giảm nhẹ từ{' '}
+          <strong className="text-[#FFC93C] font-extrabold">11.374 tỷ đồng</strong> xuống còn{' '}
+          <strong className="text-[#FFC93C] font-extrabold">11.335 tỷ đồng</strong>{' '}
+          <span className="text-sky-200 font-bold">(0,34%)</span>.
+        </p>
+      </PolyPanel>
+
       {!print && (
         <FlipTabSwitch
           flipped={flipped}
@@ -2339,16 +2344,16 @@ function Slide08({ flipped = false, onToggleFlip, print = false, printFace = 0 }
           </div>
         ) : (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
+            transition={{ duration: 0.9, delay: 0.24, ease: EASE }}
             className="flex-1 h-full relative"
             style={{ perspective: '1600px' }}
           >
             <motion.div
               initial={false}
               animate={{ rotateY: flipped ? 180 : 0 }}
-              transition={{ type: 'spring', stiffness: 115, damping: 17, mass: 0.9 }}
+              transition={FLIP_SPRING}
               className="w-full h-full relative"
               style={{ transformStyle: 'preserve-3d' }}
             >
@@ -2383,14 +2388,14 @@ function Slide08({ flipped = false, onToggleFlip, print = false, printFace = 0 }
   );
 }
 
-// --- 10. THỨ TƯ – TRÍCH LẬP DỰ PHÒNG (Bố cục 5: Bảng rộng bên trái + Cột 2 chỉ số báo động bên phải) ---
+// --- 10. THỨ TƯ – TRÍCH LẬP DỰ PHÒNG (Slide 10 trong trình chiếu) ---
 function Slide09() {
   return (
     <div className="w-full h-full relative text-white">
       <SlideTitle>Thực trạng 04: Trích lập dự phòng và bao phủ nợ xấu</SlideTitle>
       <Content className="flex gap-6">
         {/* Bảng mở rộng sang trái */}
-        <WhiteCard className="flex-1 px-6 pt-5 pb-4 flex flex-col" delay={0.12}>
+        <WhiteCard className="flex-1 px-6 pt-5 pb-4 flex flex-col" delay={0.2}>
           <div className="flex items-baseline justify-between gap-4">
             <div className="font-head text-[18px] font-extrabold text-[#0E2A63]">
               Tình hình trích lập dự phòng và bù đắp nợ xấu (2023–2025)
@@ -2417,7 +2422,7 @@ function Slide09() {
                   key={r.label}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.42, delay: 0.14 + i * 0.05, ease: EASE }}
+                  transition={{ duration: 0.65, delay: 0.28 + i * 0.08, ease: EASE }}
                   className={`flex-1 grid grid-cols-[1.55fr_1fr_1fr_1fr] items-center text-[17.5px] border-t border-slate-200 ${
                     r.ratio ? 'bg-amber-50' : i % 2 ? 'bg-slate-50' : 'bg-white'
                   }`}
@@ -2449,51 +2454,44 @@ function Slide09() {
           </div>
         </WhiteCard>
 
-        {/* Cột phải: Nhận định + 2 chỉ số cảnh báo giảm năm 2025 */}
-        <div className="w-[310px] shrink-0 flex flex-col justify-between gap-3.5">
+        {/* Cột phải: Nhận định chính + 1 ô gộp cảnh báo bộ đệm dự phòng */}
+        <div className="w-[310px] shrink-0 flex flex-col justify-center gap-5">
           <PolyPanel
-            {...fadeX(0.14, 20)}
+            {...fadeX(0.24, 20)}
             clip="polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px)"
             accent={GOLD}
-            innerClass="px-5 py-4"
+            innerClass="px-6 py-6"
           >
             <div className="flex items-center justify-between">
               <span
-                className="px-3 py-0.5 text-[13.5px] font-black uppercase tracking-[0.14em]"
+                className="px-3.5 py-1 text-[14px] font-black uppercase tracking-[0.14em]"
                 style={{ background: GOLD, color: NAVY_TEXT }}
               >
                 Thứ tư
               </span>
-              <span className="font-head text-[36px] leading-none font-black text-[#FFC93C]/35">04</span>
+              <span className="font-head text-[40px] leading-none font-black text-[#FFC93C]/35">04</span>
             </div>
-            <p className="font-head mt-2.5 text-[19.5px] leading-[1.36] font-bold text-white">
+            <p className="font-head mt-3.5 text-[21px] leading-[1.38] font-bold text-white">
               Trích lập dự phòng và khả năng bao phủ nợ xấu giảm mạnh trong năm 2025
             </p>
           </PolyPanel>
 
           <PolyPanel
-            {...fadeUp(0.22, 16)}
+            {...fadeUp(0.38, 16)}
+            clip="polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 16px 100%, 0 calc(100% - 16px))"
             accent="#FF8A5B"
             fill="linear-gradient(135deg, rgba(64, 20, 44, 0.94) 0%, rgba(12, 30, 78, 0.88) 100%)"
-            innerClass="px-5 py-4"
+            innerClass="px-6 py-6"
           >
-            <div className="text-[13px] font-extrabold uppercase tracking-wider text-[#FF9F6B]">
-              Tỷ lệ bao phủ nợ xấu (2025)
+            <div className="flex items-center gap-2.5 text-[#FF9F6B] mb-2.5">
+              <TriangleAlert className="w-5 h-5 shrink-0" />
+              <span className="font-head text-[14px] font-black uppercase tracking-[0.12em]">
+                Nhận định
+              </span>
             </div>
-            <div className="font-head text-[40px] font-black text-[#FFC93C] leading-tight mt-1">
-              42,87%
-            </div>
-            <div className="text-[14px] text-white/80">Giảm 8,12 đ% so với 2023 (50,99%)</div>
-          </PolyPanel>
-
-          <PolyPanel {...fadeUp(0.3, 16)} accent="#7CC4FF" innerClass="px-5 py-4">
-            <div className="text-[13px] font-extrabold uppercase tracking-wider text-sky-200">
-              Dự phòng / Tổng dư nợ (2025)
-            </div>
-            <div className="font-head text-[36px] font-black text-white leading-tight mt-1">
-              1,27%
-            </div>
-            <div className="text-[14px] text-white/80">Thấp nhất giai đoạn 2023–2025</div>
+            <p className="font-head text-[20px] leading-[1.45] font-bold text-white">
+              Bộ đệm dự phòng đang <span className="text-[#FFC93C]">thu hẹp tương đối</span> so với quy mô nợ xấu.
+            </p>
           </PolyPanel>
         </div>
       </Content>
@@ -2527,7 +2525,7 @@ function AssessmentTier({ title, items, icon: Icon, color, baseDelay }) {
         {items.map((t, i) => (
           <PolyPanel
             key={i}
-            {...fadeUp(baseDelay + 0.1 + i * 0.08, 18)}
+            {...fadeUp(baseDelay + 0.14 + i * 0.12, 18)}
             clip="polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 16px 100%, 0 calc(100% - 16px))"
             accent={color}
             innerClass="px-5 py-3.5 flex flex-col justify-between h-full"
@@ -2579,14 +2577,14 @@ function Slide10() {
           items={assessment.achieved}
           icon={CircleCheck}
           color="#4ADE80"
-          baseDelay={0.1}
+          baseDelay={0.18}
         />
         <AssessmentTier
           title="Hạn chế"
           items={assessment.limits}
           icon={CircleAlert}
           color="#FF9F6B"
-          baseDelay={0.28}
+          baseDelay={0.44}
         />
       </Content>
     </div>
@@ -2605,7 +2603,7 @@ function Slide11() {
       <Content className="grid grid-cols-[minmax(0,1fr)_58px_minmax(0,1fr)] items-stretch">
         {/* CÁNH TRÁI: KHÁCH QUAN */}
         <div className="flex flex-col">
-          <motion.div {...fadeX(0.1, -24)} className="flex items-center mb-2.5 shrink-0">
+          <motion.div {...fadeX(0.16, -24)} className="flex items-center mb-2.5 shrink-0">
             <div className="relative z-20 -mr-4">
               <HexCrest size={50} fill={objColor}>
                 <Globe className="w-6 h-6" style={{ color: NAVY_TEXT }} />
@@ -2632,7 +2630,7 @@ function Slide11() {
               return (
                 <motion.div
                   key={i}
-                  {...fadeX(0.18 + i * 0.07, -24)}
+                  {...fadeX(0.28 + i * 0.11, -24)}
                   className="relative flex items-center flex-1 min-h-0"
                 >
                   <div className="relative z-20 -mr-4">
@@ -2670,7 +2668,7 @@ function Slide11() {
           <motion.div
             initial={{ scaleY: 0 }}
             animate={{ scaleY: 1 }}
-            transition={{ duration: 0.8, delay: 0.14, ease: EASE }}
+            transition={{ duration: 1.1, delay: 0.24, ease: EASE }}
             className="w-[4px] h-full rounded-full origin-center"
             style={{
               background: `linear-gradient(180deg, transparent 2%, ${objColor} 28%, ${GOLD} 72%, transparent 98%)`,
@@ -2687,12 +2685,12 @@ function Slide11() {
           <motion.div
             initial={{ opacity: 0, scale: 0.4 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.36, ease: EASE }}
+            transition={{ duration: 0.95, delay: 0.56, ease: EASE }}
             className="absolute top-1/2 -translate-y-1/2 z-30 flex items-center justify-center"
           >
             <motion.div
               animate={{ rotate: -360 }}
-              transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+              transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
               className="absolute w-[62px] h-[62px] rounded-full border border-dashed border-[#FFC93C]/75"
             />
             <HexCrest size={50} fill="#071844" stroke={GOLD}>
@@ -2703,7 +2701,7 @@ function Slide11() {
 
         {/* CÁNH PHẢI: CHỦ QUAN */}
         <div className="flex flex-col">
-          <motion.div {...fadeX(0.14, 24)} className="flex items-center mb-2.5 shrink-0">
+          <motion.div {...fadeX(0.22, 24)} className="flex items-center mb-2.5 shrink-0">
             <div
               className="flex-1 pl-8 pr-7 py-2 flex items-center justify-between"
               style={{
@@ -2729,7 +2727,7 @@ function Slide11() {
               return (
                 <motion.div
                   key={i}
-                  {...fadeX(0.22 + i * 0.08, 24)}
+                  {...fadeX(0.34 + i * 0.12, 24)}
                   className="relative flex items-center flex-1 min-h-0"
                 >
                   <span
@@ -2806,7 +2804,7 @@ function Slide12() {
       <SlideTitle>Mối liên hệ giữa hạn chế, giải pháp đề xuất và kết quả kỳ vọng tại VIB</SlideTitle>
 
       <Content className="flex flex-col gap-2">
-        <motion.div {...fadeUp(0.1, 12)} className={`grid ${cols} items-center shrink-0`}>
+        <motion.div {...fadeUp(0.16, 12)} className={`grid ${cols} items-center shrink-0`}>
           <div />
           {heads.map((h, i) => (
             <div
@@ -2824,7 +2822,7 @@ function Slide12() {
         {linkage.map((row, r) => (
           <div key={r} className={`grid ${cols} items-stretch flex-1 min-h-0`}>
             <motion.div
-              {...fadeX(0.16 + r * 0.08, -16)}
+              {...fadeX(0.28 + r * 0.12, -16)}
               className="flex items-center justify-center"
             >
               <HexCrest size={42} fill="#081C4B" stroke={GOLD}>
@@ -2839,7 +2837,7 @@ function Slide12() {
                 key={c}
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.2 + r * 0.08 + c * 0.07, ease: EASE }}
+                transition={{ duration: 0.72, delay: 0.32 + r * 0.12 + c * 0.1, ease: EASE }}
                 clip={rowClips[c]}
                 accent={heads[c].c}
                 fill={rowFills[c]}
@@ -2885,7 +2883,7 @@ function Slide13({ print }) {
       />
 
       <div className="absolute left-0 right-0 top-[204px] flex flex-col items-center text-center z-20 px-12">
-        <motion.div {...fadeUp(0.15, -10)} className="flex items-center gap-3 mb-4">
+        <motion.div {...fadeUp(0.24, -10)} className="flex items-center gap-3 mb-4">
           <span className="w-20 h-[2px] rounded-full" style={{ background: `linear-gradient(90deg, transparent, ${GOLD})` }} />
           <Sparkles className="w-5 h-5" style={{ color: GOLD }} />
           <span className="w-20 h-[2px] rounded-full" style={{ background: `linear-gradient(270deg, transparent, ${GOLD})` }} />
@@ -2895,7 +2893,7 @@ function Slide13({ print }) {
           <motion.h1
             initial={{ y: '105%', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.75, delay: 0.22, ease: EASE }}
+            transition={{ duration: 1.05, delay: 0.34, ease: EASE }}
             className="font-head text-[60px] leading-[1.18] font-black tracking-[0.02em]"
             style={{
               color: GOLD,
@@ -2910,7 +2908,7 @@ function Slide13({ print }) {
           <motion.h2
             initial={{ y: '105%', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.75, delay: 0.36, ease: EASE }}
+            transition={{ duration: 1.05, delay: 0.54, ease: EASE }}
             className="font-head text-[54px] leading-[1.2] font-black tracking-[0.02em]"
             style={{
               color: GOLD,
@@ -2924,13 +2922,13 @@ function Slide13({ print }) {
         <motion.div
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 0.75, delay: 0.56, ease: EASE }}
+          transition={{ duration: 1.05, delay: 0.78, ease: EASE }}
           className="mt-6 h-[3px] w-64 rounded-full"
           style={{ background: `linear-gradient(90deg, transparent, ${GOLD}, transparent)` }}
         />
 
         <PolyPanel
-          {...fadeUp(0.68, 18)}
+          {...fadeUp(0.95, 18)}
           clip="polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%)"
           accent={GOLD}
           className="mt-7"
@@ -3024,7 +3022,7 @@ export default function App() {
   useEffect(() => {
     const el = viewportRef.current;
     if (!el) return;
-    const update = (w, h) => setScale(Math.min((w - 16) / 1280, (h - 16) / 720));
+    const update = (w, h) => setScale(Math.min((w - 16) / 1280, (h - 20) / 720));
     update(el.clientWidth, el.clientHeight);
     const ro = new ResizeObserver((entries) => {
       for (const e of entries) update(e.contentRect.width, e.contentRect.height);
@@ -3062,7 +3060,7 @@ export default function App() {
       else prev();
       setTimeout(() => {
         wheelLockRef.current = false;
-      }, 600);
+      }, 850);
     };
     window.addEventListener('wheel', onWheel, { passive: true });
     return () => window.removeEventListener('wheel', onWheel);
@@ -3131,8 +3129,6 @@ export default function App() {
     }
   };
 
-  const goldWidth = (n) => `${42 + (58 * (n - 1)) / (total - 1)}%`;
-
   return (
     <div
       ref={viewportRef}
@@ -3164,7 +3160,7 @@ export default function App() {
               key={`sheen-${current}-${replay}`}
               initial={{ x: -700, opacity: 0 }}
               animate={{ x: 1500, opacity: [0, 1, 1, 0] }}
-              transition={{ duration: 1.0, ease: [0.4, 0, 0.2, 1] }}
+              transition={{ duration: 1.5, ease: [0.4, 0, 0.2, 1] }}
               className="absolute top-0 bottom-0 w-[420px] z-10 pointer-events-none"
               style={{
                 background:
@@ -3177,13 +3173,20 @@ export default function App() {
 
           <Chrome n={current} total={total} />
 
-          <motion.div
-            initial={false}
-            animate={{ width: goldWidth(current) }}
-            transition={MORPH}
-            className="absolute left-0 bottom-0 h-[12px] z-30"
-            style={{ background: `linear-gradient(90deg, ${GOLD_DEEP}, ${GOLD})` }}
-          />
+          {/* Thanh tiến trình vàng mảnh, chuẩn tỷ lệ slide và không đè lên dock/footer */}
+          <div className="absolute left-0 right-0 bottom-0 h-[5px] bg-white/15 z-30 pointer-events-none">
+            <motion.div
+              initial={false}
+              animate={{ scaleX: current / total }}
+              transition={MORPH}
+              className="h-full w-full origin-left"
+              style={{
+                background: `linear-gradient(90deg, ${GOLD_DEEP}, ${GOLD})`,
+                boxShadow: '0 0 12px rgba(255, 201, 60, 0.5)',
+                willChange: 'transform'
+              }}
+            />
+          </div>
 
           <AnimatePresence initial={false} custom={direction}>
             <motion.div
@@ -3204,7 +3207,7 @@ export default function App() {
 
       {/* THANH ĐIỀU KHIỂN NỔI */}
       <div
-        className={`no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${
+        className={`no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${
           dockVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 hover:opacity-100 hover:translate-y-0'
         }`}
       >
@@ -3312,10 +3315,15 @@ export default function App() {
               <div key={item.key} className="print-page">
                 <BrandStage slide={item.id} animateBg={false} />
                 <Chrome n={item.id} total={total} />
-                <div
-                  className="absolute left-0 bottom-0 h-[12px] z-30"
-                  style={{ width: goldWidth(item.id), background: GOLD }}
-                />
+                <div className="absolute left-0 right-0 bottom-0 h-[5px] bg-white/15 z-30">
+                  <div
+                    className="h-full"
+                    style={{
+                      width: `${(item.id / total) * 100}%`,
+                      background: `linear-gradient(90deg, ${GOLD_DEEP}, ${GOLD})`
+                    }}
+                  />
+                </div>
                 <div className="absolute inset-0 z-20">{renderSlide(item.id, true, item.face)}</div>
               </div>
             ))}
@@ -3336,7 +3344,7 @@ function Chrome({ n, total }) {
           <span style={{ color: GOLD }}>{String(n).padStart(2, '0')}</span> / {total}
         </div>
       )}
-      <div className="absolute bottom-[14px] right-[28px] z-30 pointer-events-none text-[11px] text-white/90">
+      <div className="absolute bottom-[12px] right-[28px] z-30 pointer-events-none text-[11px] text-white/90">
         https://se.haui.edu.vn&nbsp;&nbsp;|&nbsp;&nbsp;© 2026 <strong>Hanoi University of Industry</strong> All rights reserved
       </div>
     </>
